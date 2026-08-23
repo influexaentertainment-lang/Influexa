@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { usePageMeta } from "@/hooks/use-page-meta.ts";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 export default function PrivacyPolicy() {
   usePageMeta({

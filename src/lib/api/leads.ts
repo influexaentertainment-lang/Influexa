@@ -1,4 +1,4 @@
-import { api, toQueryString, type PageResult } from "../apiClient.ts";
+import { api, toQueryString, type PageResult } from "../apiClient";
 
 export interface Lead {
   _id: string;

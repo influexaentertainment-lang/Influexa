@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { popupsApi, type PopupSettings } from "@/lib/api/popups.ts";
+import { popupsApi, type PopupSettings } from "@/lib/api/popups";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { toast } from "sonner";

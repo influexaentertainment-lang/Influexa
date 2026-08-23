@@ -1,5 +1,5 @@
 import { useInfiniteQuery, type QueryKey } from "@tanstack/react-query";
-import type { PageResult } from "@/lib/apiClient.ts";
+import type { PageResult } from "@/lib/apiClient";
 
 export type PaginationStatus = "LoadingFirstPage" | "CanLoadMore" | "LoadingMore" | "Exhausted";
 

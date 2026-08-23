@@ -69,7 +69,8 @@
     "tailwind-merge": "^3.5.0",
     "use-debounce": "^10.1.1",
     "vaul": "^1.1.2",
-    "zod": "^3.25.76"
+    "zod": "^3.25.76",
+    "hono": "^4.13.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
@@ -82,7 +83,6 @@
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vercel/node": "^5.10.1",
     "@vitejs/plugin-react-swc": "^4.3.0",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.4",

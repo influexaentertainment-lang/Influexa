@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { teamApi } from "@/lib/api/team.ts";
+import { teamApi } from "@/lib/api/team";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { ExternalLink } from "lucide-react";
 

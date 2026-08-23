@@ -1,4 +1,4 @@
-import { usePageMeta } from "@/hooks/use-page-meta.ts";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import Navbar from "./home/_components/Navbar.tsx";
 import Hero from "./home/_components/Hero.tsx";
 import Stats from "./home/_components/Stats.tsx";

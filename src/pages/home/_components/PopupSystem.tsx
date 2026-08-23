@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Rocket, MessageCircle } from "lucide-react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { popupsApi } from "@/lib/api/popups.ts";
-import { leadsApi } from "@/lib/api/leads.ts";
+import { popupsApi } from "@/lib/api/popups";
+import { leadsApi } from "@/lib/api/leads";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { useNotificationSound } from "@/hooks/use-notification-sound.ts";
+import { useNotificationSound } from "@/hooks/use-notification-sound";
 import { toast } from "sonner";
 
 const STORAGE_KEY = "influexa_popup_last_shown";

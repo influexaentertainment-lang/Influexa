@@ -1,5 +1,5 @@
-import type { VercelRequest } from "@vercel/node";
-import { unauthenticated } from "./http.ts";
+import type { Context } from "hono";
+import { unauthenticated } from "./http";
 
 export interface Identity {
   tokenIdentifier: string;
@@ -16,9 +16,8 @@ export interface Identity {
 // getIdentity() is backed by a real verified identity instead of a header.
 const MOCK_USER_HEADER = "x-mock-user-email";
 
-export function getIdentity(req: VercelRequest): Identity | null {
-  const header = req.headers[MOCK_USER_HEADER];
-  const email = Array.isArray(header) ? header[0] : header;
+export function getIdentity(c: Context): Identity | null {
+  const email = c.req.header(MOCK_USER_HEADER);
   if (email) {
     return { tokenIdentifier: `mock|${email}`, email, name: "Local Dev Admin" };
   }
@@ -28,8 +27,8 @@ export function getIdentity(req: VercelRequest): Identity | null {
   return null;
 }
 
-export function requireIdentity(req: VercelRequest): Identity {
-  const identity = getIdentity(req);
+export function requireIdentity(c: Context): Identity {
+  const identity = getIdentity(c);
   if (!identity) throw unauthenticated();
   return identity;
 }

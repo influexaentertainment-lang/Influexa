@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { mediaGalleryApi } from "@/lib/api/mediaGallery.ts";
+import { mediaGalleryApi } from "@/lib/api/mediaGallery";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const FALLBACK_IMAGES = [

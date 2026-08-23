@@ -1,5 +1,5 @@
-import type { VercelRequest } from "@vercel/node";
-import { queryNumber } from "./http.ts";
+import type { Context } from "hono";
+import { queryNumber } from "./http";
 
 export interface PageResult<T> {
   page: T[];
@@ -10,9 +10,9 @@ export interface PageResult<T> {
 // Offset-based pagination shaped like Convex's paginate() result, so the
 // frontend's usePaginatedApi hook (src/hooks/use-paginated-api.ts) can wrap
 // any of these endpoints the same way it used to wrap usePaginatedQuery.
-export function readPaginationParams(req: VercelRequest): { offset: number; limit: number } {
-  const offset = queryNumber(req, "cursor") ?? 0;
-  const limit = queryNumber(req, "numItems") ?? 20;
+export function readPaginationParams(c: Context): { offset: number; limit: number } {
+  const offset = queryNumber(c, "cursor") ?? 0;
+  const limit = queryNumber(c, "numItems") ?? 20;
   return { offset, limit };
 }
 

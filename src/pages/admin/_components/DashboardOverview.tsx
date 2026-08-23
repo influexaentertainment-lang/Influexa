@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { campaignsApi } from "@/lib/api/campaigns.ts";
-import { influencersApi } from "@/lib/api/influencers.ts";
-import { leadsApi } from "@/lib/api/leads.ts";
+import { campaignsApi } from "@/lib/api/campaigns";
+import { influencersApi } from "@/lib/api/influencers";
+import { leadsApi } from "@/lib/api/leads";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Users,

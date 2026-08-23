@@ -1,4 +1,4 @@
-import { api } from "../apiClient.ts";
+import { api } from "../apiClient";
 
 export const siteSettingsApi = {
   getAll: () => api.get<Record<string, string>>("/site-settings"),

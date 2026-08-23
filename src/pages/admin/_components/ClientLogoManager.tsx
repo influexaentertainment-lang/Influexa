@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { clientLogosApi, type ClientLogo, type ClientLogoInput } from "@/lib/api/clientLogos.ts";
+import { clientLogosApi, type ClientLogo, type ClientLogoInput } from "@/lib/api/clientLogos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

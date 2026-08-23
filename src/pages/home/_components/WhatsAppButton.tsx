@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useMutation } from "@tanstack/react-query";
-import { popupsApi } from "@/lib/api/popups.ts";
-import { useNotificationSound } from "@/hooks/use-notification-sound.ts";
+import { popupsApi } from "@/lib/api/popups";
+import { useNotificationSound } from "@/hooks/use-notification-sound";
 
 const WA_URL =
   "https://wa.me/919238141488?text=Hi%20Influexa%20Team%2C%0AI%20would%20like%20to%20discuss%20an%20influencer%20marketing%20campaign.";

@@ -1,4 +1,4 @@
-import { api } from "../apiClient.ts";
+import { api } from "../apiClient";
 
 export interface ClientLogo {
   _id: string;

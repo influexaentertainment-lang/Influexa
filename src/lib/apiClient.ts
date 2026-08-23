@@ -1,4 +1,4 @@
-import { getMockUser } from "./authMock.ts";
+import { getMockUser } from "./authMock";
 
 export class ApiRequestError extends Error {
   status: number;

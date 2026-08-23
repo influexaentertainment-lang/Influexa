@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { influencersApi } from "@/lib/api/influencers.ts";
+import { influencersApi } from "@/lib/api/influencers";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BadgeCheck, MapPin, TrendingUp, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 

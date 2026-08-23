@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { usersApi } from "@/lib/api/users.ts";
+import { usersApi } from "@/lib/api/users";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Button } from "@/components/ui/button";
-import { usePageMeta } from "@/hooks/use-page-meta.ts";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import DashboardOverview from "./_components/DashboardOverview.tsx";
 import CampaignManager from "./_components/CampaignManager.tsx";
 import CaseStudyManager from "./_components/CaseStudyManager.tsx";
@@ -21,7 +21,7 @@ import {
   Star, Building2, UserCircle, Settings, LogOut, Menu, X,
   ShieldCheck, Images, Layers,
 } from "lucide-react";
-import { useAuth } from "@/hooks/use-auth.ts";
+import { useAuth } from "@/hooks/use-auth";
 
 type Tab =
   | "overview"

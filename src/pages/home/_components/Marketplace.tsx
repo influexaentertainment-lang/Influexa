@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { influencersApi } from "@/lib/api/influencers.ts";
+import { influencersApi } from "@/lib/api/influencers";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 // Gradient palette cycling for influencers without a custom color

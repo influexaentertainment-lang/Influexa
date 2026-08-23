@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useMutation } from "@tanstack/react-query";
-import { leadsApi } from "@/lib/api/leads.ts";
-import { contactsApi } from "@/lib/api/contacts.ts";
+import { leadsApi } from "@/lib/api/leads";
+import { contactsApi } from "@/lib/api/contacts";
 import { toast } from "sonner";
 
 type TabKey = "brand" | "influencer";

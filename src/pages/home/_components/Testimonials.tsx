@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Quote } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { testimonialsApi } from "@/lib/api/testimonials.ts";
+import { testimonialsApi } from "@/lib/api/testimonials";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const gradients = [

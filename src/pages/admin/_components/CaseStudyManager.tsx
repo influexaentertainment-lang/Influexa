@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { usePaginatedApi } from "@/hooks/use-paginated-api.ts";
-import { caseStudiesApi, type CaseStudy, type CaseStudyInput } from "@/lib/api/caseStudies.ts";
+import { usePaginatedApi } from "@/hooks/use-paginated-api";
+import { caseStudiesApi, type CaseStudy, type CaseStudyInput } from "@/lib/api/caseStudies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ShieldCheck, LogOut } from "lucide-react";
 import { InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons.tsx";
 import { useQuery } from "@tanstack/react-query";
-import { usersApi } from "@/lib/api/users.ts";
-import { useAuth } from "@/hooks/use-auth.ts";
+import { usersApi } from "@/lib/api/users";
+import { useAuth } from "@/hooks/use-auth";
 import { SignInButton } from "@/components/ui/signin.tsx";
 
 // WhatsApp SVG icon

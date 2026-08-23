@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { clientLogosApi } from "@/lib/api/clientLogos.ts";
+import { clientLogosApi } from "@/lib/api/clientLogos";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 // Static fallback brand list — shown when no CMS logos are added yet

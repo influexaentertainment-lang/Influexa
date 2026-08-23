@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { usePaginatedApi } from "@/hooks/use-paginated-api.ts";
-import { mediaGalleryApi, type MediaItem, type MediaItemInput } from "@/lib/api/mediaGallery.ts";
+import { usePaginatedApi } from "@/hooks/use-paginated-api";
+import { mediaGalleryApi, type MediaItem, type MediaItemInput } from "@/lib/api/mediaGallery";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { campaignsApi } from "@/lib/api/campaigns.ts";
+import { campaignsApi } from "@/lib/api/campaigns";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 // Shown only when admin has not added any campaigns yet

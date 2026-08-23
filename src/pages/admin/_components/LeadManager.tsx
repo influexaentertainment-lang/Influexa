@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { usePaginatedApi } from "@/hooks/use-paginated-api.ts";
-import { leadsApi, type Lead } from "@/lib/api/leads.ts";
+import { usePaginatedApi } from "@/hooks/use-paginated-api";
+import { leadsApi, type Lead } from "@/lib/api/leads";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

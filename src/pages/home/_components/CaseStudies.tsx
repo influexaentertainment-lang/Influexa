@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { TrendingUp, ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { caseStudiesApi } from "@/lib/api/caseStudies.ts";
+import { caseStudiesApi } from "@/lib/api/caseStudies";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 // Shown only when admin has not added any case studies yet

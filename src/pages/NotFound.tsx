@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button.tsx";
-import { usePageMeta } from "@/hooks/use-page-meta.ts";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 export default function NotFound() {
   const location = useLocation();

@@ -1,4 +1,4 @@
-import { api, toQueryString } from "../apiClient.ts";
+import { api, toQueryString } from "../apiClient";
 
 export interface Influencer {
   _id: string;

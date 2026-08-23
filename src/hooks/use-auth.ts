@@ -1,1 +1,1 @@
-export { useUser, useAuth } from "@/lib/authMock.ts";
+export { useUser, useAuth } from "@/lib/authMock";
