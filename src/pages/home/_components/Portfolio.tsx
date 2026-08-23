@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
 import { campaignsApi } from "@/lib/api/campaigns";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
 // Shown only when admin has not added any campaigns yet
 const FALLBACK_CAMPAIGNS = [
@@ -150,20 +151,15 @@ export default function Portfolio() {
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="relative rounded-2xl overflow-hidden aspect-[3/4] group cursor-pointer border border-border/30"
               >
-                {c.imageUrl ? (
-                  <img
-                    src={c.imageUrl}
-                    alt={c.title}
-                    width={600}
-                    height={800}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-violet-900/60 to-purple-800/40 flex items-center justify-center">
-                    <span className="text-4xl font-black text-white/20">{c.brand[0]}</span>
-                  </div>
-                )}
+                <img
+                  src={c.imageUrl || pickPlaceholder("campaign", c._id)}
+                  onError={onImageError("campaign", c._id)}
+                  alt={c.title}
+                  width={600}
+                  height={800}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                 {c.campaignType && (
                   <div className="absolute top-3 left-3">

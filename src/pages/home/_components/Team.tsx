@@ -3,13 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { teamApi } from "@/lib/api/team";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { ExternalLink } from "lucide-react";
-
-const gradients = [
-  "from-violet-500 to-purple-600",
-  "from-blue-500 to-indigo-500",
-  "from-pink-500 to-rose-500",
-  "from-emerald-500 to-teal-400",
-];
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
 export default function Team() {
   const { data: members } = useQuery({ queryKey: ["team", "list"], queryFn: teamApi.list });
@@ -56,8 +50,6 @@ export default function Team() {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
             {members.map((m, i) => {
-              const initials = m.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-              const gradient = gradients[i % gradients.length];
               return (
                 <motion.div
                   key={m._id}
@@ -68,19 +60,14 @@ export default function Team() {
                   className="group text-center"
                 >
                   <div className="relative mb-4">
-                    {m.photo ? (
-                      <img
-                        src={m.photo}
-                        alt={m.name}
-                        width={400}
-                        height={400}
-                        className="w-full aspect-square object-cover rounded-2xl border border-border/40 group-hover:border-primary/40 transition-colors"
-                      />
-                    ) : (
-                      <div className={`w-full aspect-square rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white font-black text-3xl border border-border/20 group-hover:border-primary/30 transition-colors`}>
-                        {initials}
-                      </div>
-                    )}
+                    <img
+                      src={m.photo || pickPlaceholder("people", m._id)}
+                      onError={onImageError("people", m._id)}
+                      alt={m.name}
+                      width={400}
+                      height={400}
+                      className="w-full aspect-square object-cover rounded-2xl border border-border/40 group-hover:border-primary/40 transition-colors"
+                    />
                     {m.linkedin && (
                       <a
                         href={m.linkedin}

@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
 import { clientLogosApi } from "@/lib/api/clientLogos";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
 // Static fallback brand list — shown when no CMS logos are added yet
 const FALLBACK_BRANDS = [
@@ -22,21 +23,33 @@ const FALLBACK_BRANDS = [
   { name: "Shaktibhog",     logo: "" },
 ];
 
-type BrandItem = { name: string; logo?: string };
+// `id` is only set for CMS-sourced brands (real admin-managed entries, where
+// a missing/broken logo should fall back to a generic placeholder). The
+// static FALLBACK_BRANDS above name real, identifiable companies — showing
+// a random placeholder image as e.g. "Flipkart's logo" would be misleading,
+// so those keep their original hide-on-error / text-only behavior instead.
+type BrandItem = { id?: string; name: string; logo?: string };
 
 function BrandTile({ brand }: { brand: BrandItem }) {
+  const isDynamic = brand.id !== undefined;
+  const src = isDynamic ? brand.logo || pickPlaceholder("brandmark", brand.id!) : brand.logo;
+
   return (
     <div className="flex items-center gap-3 px-5 py-3 rounded-xl border border-border/50 bg-card/60 shrink-0 mx-2 min-w-[140px] hover:border-primary/30 transition-colors">
-      {brand.logo ? (
+      {src ? (
         <img
-          src={brand.logo}
+          src={src}
           alt={brand.name}
           width={90}
           height={28}
           className="h-7 w-auto object-contain max-w-[90px]"
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).style.display = "none";
-          }}
+          onError={
+            isDynamic
+              ? onImageError("brandmark", brand.id!)
+              : (e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                }
+          }
         />
       ) : null}
       <span className="text-sm font-semibold text-foreground whitespace-nowrap">
@@ -54,7 +67,7 @@ export default function Partners() {
     cmsLogos === undefined
       ? []  // loading
       : cmsLogos.length > 0
-        ? cmsLogos.map((l) => ({ name: l.brandName, logo: l.logoUrl ?? undefined }))
+        ? cmsLogos.map((l) => ({ id: l._id, name: l.brandName, logo: l.logoUrl ?? undefined }))
         : FALLBACK_BRANDS;
 
   const doubled = [...brands, ...brands];

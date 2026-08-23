@@ -2,19 +2,23 @@ import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
 import { mediaGalleryApi } from "@/lib/api/mediaGallery";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { onImageError } from "@/lib/placeholderImages";
 
 const FALLBACK_IMAGES = [
   {
+    id: "f1",
     url: "https://images.unsplash.com/photo-1705147651064-36aedc005020?w=600&q=80",
     label: "Content Creation at Its Finest",
     sub: "Empowering creators to tell authentic stories",
   },
   {
+    id: "f2",
     url: "https://images.unsplash.com/photo-1675586071314-848e1c77d8b5?w=600&q=80",
     label: "Cinematic Campaigns",
     sub: "Making every moment unforgettable",
   },
   {
+    id: "f3",
     url: "https://images.unsplash.com/photo-1759568558557-72e79f7c86e4?w=600&q=80",
     label: "Brand Storytelling",
     sub: "Authentic voices for authentic brands",
@@ -28,6 +32,7 @@ export default function Gallery() {
   const images =
     media && media.length > 0
       ? media.slice(0, 3).map((m) => ({
+          id: m._id,
           url: m.thumbnailUrl ?? m.url,
           label: m.title ?? m.campaign ?? "Our World",
           sub: m.campaign ?? "",
@@ -67,7 +72,7 @@ export default function Gallery() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {images.map((img, i) => (
               <motion.div
-                key={img.url + i}
+                key={img.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -76,6 +81,7 @@ export default function Gallery() {
               >
                 <img
                   src={img.url}
+                  onError={onImageError("workplace", img.id)}
                   alt={img.label}
                   width={800}
                   height={600}

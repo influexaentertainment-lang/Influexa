@@ -3,6 +3,7 @@ import { TrendingUp, ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { caseStudiesApi } from "@/lib/api/caseStudies";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
 // Shown only when admin has not added any case studies yet
 const FALLBACK = [
@@ -159,19 +160,17 @@ export default function CaseStudies() {
                 transition={{ duration: 0.5, delay: i * 0.12 }}
                 className="rounded-2xl border border-border/50 bg-card/50 hover:border-primary/30 transition-all group overflow-hidden"
               >
-                {/* Cover image if available */}
-                {cs.coverImage && (
-                  <div className="aspect-video overflow-hidden">
-                    <img
-                      src={cs.coverImage}
-                      alt={cs.title}
-                      width={1280}
-                      height={720}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                )}
+                <div className="aspect-video overflow-hidden">
+                  <img
+                    src={cs.coverImage || pickPlaceholder("campaign", cs.id)}
+                    onError={onImageError("campaign", cs.id)}
+                    alt={cs.title}
+                    width={1280}
+                    height={720}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
 
                 <div className="p-7">
                   <div className="flex items-start justify-between mb-5">
