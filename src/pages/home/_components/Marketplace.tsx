@@ -1,16 +1,17 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { influencersApi } from "@/lib/api/influencers";
+import { influencersApi, type MarketplaceInfluencer } from "@/lib/api/influencers";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
-// Gradient palette cycling for influencers without a custom color
-const gradients = [
-  "from-pink-500 to-purple-600",
-  "from-blue-500 to-cyan-500",
-  "from-green-500 to-emerald-400",
-  "from-orange-500 to-yellow-400",
-  "from-purple-500 to-pink-500",
-  "from-red-500 to-orange-400",
+// Shown only when the database has no marketplace-visible creators yet
+const FALLBACK_CREATORS: MarketplaceInfluencer[] = [
+  { _id: "f1", _creationTime: 0, name: "Ishaan Kapoor", category: "Fashion & Lifestyle", state: "Delhi", followers: "450K", engagement: "6.8%", profileImage: pickPlaceholder("people", "f1") },
+  { _id: "f2", _creationTime: 0, name: "Ritika Sharma", category: "Beauty & Skincare", state: "Maharashtra", followers: "820K", engagement: "7.4%", profileImage: pickPlaceholder("people", "f2") },
+  { _id: "f3", _creationTime: 0, name: "Arjun Nair", category: "Technology & Gadgets", state: "Karnataka", followers: "1.2M", engagement: "5.9%", profileImage: pickPlaceholder("people", "f3") },
+  { _id: "f4", _creationTime: 0, name: "Meera Iyer", category: "Food & Dining", state: "Tamil Nadu", followers: "310K", engagement: "8.1%", profileImage: pickPlaceholder("people", "f4") },
+  { _id: "f5", _creationTime: 0, name: "Kabir Singh", category: "Travel", state: "Punjab", followers: "680K", engagement: "6.2%", profileImage: pickPlaceholder("people", "f5") },
+  { _id: "f6", _creationTime: 0, name: "Vivaan Malhotra", category: "Comedy & Entertainment", state: "Uttar Pradesh", followers: "2.1M", engagement: "9.2%", profileImage: pickPlaceholder("people", "f6") },
 ];
 
 export default function Marketplace() {
@@ -20,6 +21,7 @@ export default function Marketplace() {
   });
 
   const hasCreators = creators !== undefined && creators.length > 0;
+  const displayCreators = creators === undefined ? [] : hasCreators ? creators : FALLBACK_CREATORS;
 
   return (
     <section className="py-12" id="marketplace">
@@ -57,22 +59,9 @@ export default function Marketplace() {
               <Skeleton key={i} className="h-52 rounded-2xl" />
             ))}
           </div>
-        ) : !hasCreators ? (
-          <div className="py-16 text-center rounded-2xl border border-border/30 text-muted-foreground text-sm">
-            Our marketplace is being updated with fresh talent. Check back soon or{" "}
-            <button
-              onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="text-primary underline underline-offset-2 cursor-pointer"
-            >
-              get in touch
-            </button>{" "}
-            to request a specific creator profile.
-          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {creators.map((c, i) => {
-              const initials = c.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-              const gradient = gradients[i % gradients.length];
+            {displayCreators.map((c, i) => {
               return (
                 <motion.div
                   key={c._id}
@@ -83,17 +72,12 @@ export default function Marketplace() {
                   className="p-6 rounded-2xl border border-border/50 bg-card/60 hover:border-primary/40 transition-all group"
                 >
                   <div className="flex items-center gap-4 mb-5">
-                    {c.profileImage ? (
-                      <img
-                        src={c.profileImage}
-                        alt={c.name}
-                        className="w-12 h-12 rounded-xl object-cover shrink-0 border border-border/40"
-                      />
-                    ) : (
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white font-black text-sm shrink-0`}>
-                        {initials}
-                      </div>
-                    )}
+                    <img
+                      src={c.profileImage || pickPlaceholder("people", c._id)}
+                      onError={onImageError("people", c._id)}
+                      alt={c.name}
+                      className="w-12 h-12 rounded-xl object-cover shrink-0 border border-border/40"
+                    />
                     <div>
                       <div className="font-bold text-foreground">{c.name}</div>
                       <div className="text-xs text-muted-foreground">{c.category}{c.state ? ` · ${c.state}` : ""}</div>

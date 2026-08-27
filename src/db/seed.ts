@@ -1,7 +1,8 @@
 // Demo/dev data seeder. Populates a handful of rows into an otherwise-empty
 // database so the marketing site's dynamic sections (media gallery, client
-// logos, team, case studies, testimonials) have something real to render
-// instead of falling back to placeholder/empty states.
+// logos, team, case studies, testimonials, campaigns, influencers) have
+// something real to render instead of falling back to placeholder/empty
+// states.
 //
 // Idempotent: each table is only seeded if it's currently empty, so running
 // this again after real content has been added (via the admin panel) is a
@@ -116,6 +117,26 @@ async function main() {
     { clientName: "Ananya Kapoor", company: "Nova Retail", designation: "Marketing Director", photo: PLACEHOLDER_IMAGES.people[6], review: "Influexa redefined our approach to influencer marketing. Their data-driven strategy and quality pool of creators delivered results far beyond our expectations.", rating: 5, featured: true },
     { clientName: "Vikram Malhotra", company: "Zenith Foods", designation: "Brand Manager", photo: PLACEHOLDER_IMAGES.people[7], review: "The team's regional-language campaign strategy helped us reach markets we'd never cracked before. Genuinely impressive execution.", rating: 5, featured: true },
     { clientName: "Neha Joshi", company: "Bloom Cosmetics", designation: "Founder", photo: PLACEHOLDER_IMAGES.people[9], review: "From strategy to reporting, everything was transparent and results-focused. Our best-performing campaign to date.", rating: 5, featured: true },
+  ]);
+
+  await seedIfEmpty("campaigns", schema.campaigns, [
+    { title: "Bollywood Blockbuster Launch", brand: "Silver Screen Studios", industry: "Entertainment", campaignType: "Movies", description: "Viral premiere campaign reaching 8M+ views in 48 hours.", imageUrl: PLACEHOLDER_IMAGES.campaign[0], reach: "8M+ Views", status: "completed", featured: true },
+    { title: "Chart-Topping Music Drop", brand: "Rhythm Records", industry: "Music", campaignType: "Music", description: "Hook-step challenge generating 200K+ user-created reels.", imageUrl: PLACEHOLDER_IMAGES.campaign[1], reach: "200K+ Reels", status: "completed", featured: true },
+    { title: "Regional Retail Expansion", brand: "Zenith Foods", industry: "Retail", campaignType: "Regional", description: "Pan-India regional campaign in 8 languages, 28 states.", imageUrl: PLACEHOLDER_IMAGES.campaign[2], reach: "120K+ Acquisitions", status: "completed", featured: true },
+    { title: "Celebrity OTT Launch", brand: "StreamMax India", industry: "Entertainment", campaignType: "PR", description: "Star-studded PR campaign for a major OTT premiere.", imageUrl: PLACEHOLDER_IMAGES.campaign[3], reach: "12M+ Reach", status: "completed", featured: true },
+    { title: "Festive Season Beauty Push", brand: "Bloom Cosmetics", industry: "Beauty & Personal Care", campaignType: "D2C", description: "Festive collection launch with 80+ beauty creators across Instagram Reels.", imageUrl: PLACEHOLDER_IMAGES.campaign[4], reach: "3.5M+ Reach", status: "completed", featured: true },
+    { title: "Fitness App User Acquisition", brand: "Pulse Fitness", industry: "Health & Wellness", campaignType: "Performance", description: "Performance-driven creator campaign driving app installs nationwide.", imageUrl: PLACEHOLDER_IMAGES.workplace[2], reach: "50K+ Installs", status: "active", featured: false },
+  ]);
+
+  await seedIfEmpty("influencers", schema.influencers, [
+    { name: "Ishaan Kapoor", category: "Fashion & Lifestyle", language: "Hindi", state: "Delhi", city: "New Delhi", followers: "450K", followersCount: 450000, engagementRate: "6.8%", profileImage: PLACEHOLDER_IMAGES.people[0], bio: "Fashion and lifestyle content creator based in Delhi NCR.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Mid-Tier" },
+    { name: "Ritika Sharma", category: "Beauty & Skincare", language: "Hindi", state: "Maharashtra", city: "Mumbai", followers: "820K", followersCount: 820000, engagementRate: "7.4%", profileImage: PLACEHOLDER_IMAGES.people[1], bio: "Beauty and skincare educator with a loyal Gen-Z following.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Macro" },
+    { name: "Arjun Nair", category: "Technology & Gadgets", language: "English", state: "Karnataka", city: "Bengaluru", followers: "1.2M", followersCount: 1200000, engagementRate: "5.9%", profileImage: PLACEHOLDER_IMAGES.people[3], bio: "Tech reviewer and gadget unboxing specialist.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "YouTube", creatorType: "Mega" },
+    { name: "Meera Iyer", category: "Food & Dining", language: "Tamil", state: "Tamil Nadu", city: "Chennai", followers: "310K", followersCount: 310000, engagementRate: "8.1%", profileImage: PLACEHOLDER_IMAGES.people[6], bio: "South Indian food culture and regional recipe creator.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Mid-Tier" },
+    { name: "Kabir Singh", category: "Travel", language: "Punjabi", state: "Punjab", city: "Chandigarh", followers: "680K", followersCount: 680000, engagementRate: "6.2%", profileImage: PLACEHOLDER_IMAGES.people[4], bio: "Travel storyteller covering North India's hidden gems.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Macro" },
+    { name: "Ananya Reddy", category: "Health & Fitness", language: "Telugu", state: "Telangana", city: "Hyderabad", followers: "540K", followersCount: 540000, engagementRate: "7.9%", profileImage: PLACEHOLDER_IMAGES.people[8], bio: "Fitness coach and wellness content creator.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Mid-Tier" },
+    { name: "Vivaan Malhotra", category: "Comedy & Entertainment", language: "Hindi", state: "Uttar Pradesh", city: "Lucknow", followers: "2.1M", followersCount: 2100000, engagementRate: "9.2%", profileImage: PLACEHOLDER_IMAGES.people[5], bio: "Sketch comedy and viral entertainment content.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Mega" },
+    { name: "Diya Patel", category: "Fashion & Lifestyle", language: "Gujarati", state: "Gujarat", city: "Ahmedabad", followers: "195K", followersCount: 195000, engagementRate: "8.6%", profileImage: PLACEHOLDER_IMAGES.people[10], bio: "Emerging fashion creator with strong regional resonance.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Micro" },
   ]);
 
   console.log("\nDone.");

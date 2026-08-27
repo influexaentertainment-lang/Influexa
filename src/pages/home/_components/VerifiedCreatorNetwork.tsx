@@ -1,17 +1,19 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { influencersApi } from "@/lib/api/influencers";
+import { influencersApi, type MarketplaceInfluencer } from "@/lib/api/influencers";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BadgeCheck, MapPin, TrendingUp, PlayCircle, Video, Globe } from "lucide-react";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
-const gradients = [
-  "from-pink-500 to-purple-600",
-  "from-blue-500 to-cyan-500",
-  "from-green-500 to-emerald-400",
-  "from-orange-500 to-yellow-400",
-  "from-purple-500 to-pink-500",
-  "from-red-500 to-orange-400",
+// Shown only when the database has no marketplace-visible creators yet
+const FALLBACK_CREATORS: MarketplaceInfluencer[] = [
+  { _id: "f1", _creationTime: 0, name: "Ishaan Kapoor", category: "Fashion & Lifestyle", state: "Delhi", city: "New Delhi", followers: "450K", engagementRate: "6.8%", profileImage: pickPlaceholder("people", "f1"), platform: "Instagram", creatorType: "Mid-Tier", language: "Hindi" },
+  { _id: "f2", _creationTime: 0, name: "Ritika Sharma", category: "Beauty & Skincare", state: "Maharashtra", city: "Mumbai", followers: "820K", engagementRate: "7.4%", profileImage: pickPlaceholder("people", "f2"), platform: "Instagram", creatorType: "Macro", language: "Hindi" },
+  { _id: "f3", _creationTime: 0, name: "Arjun Nair", category: "Technology & Gadgets", state: "Karnataka", city: "Bengaluru", followers: "1.2M", engagementRate: "5.9%", profileImage: pickPlaceholder("people", "f3"), platform: "YouTube", creatorType: "Mega", language: "English" },
+  { _id: "f4", _creationTime: 0, name: "Meera Iyer", category: "Food & Dining", state: "Tamil Nadu", city: "Chennai", followers: "310K", engagementRate: "8.1%", profileImage: pickPlaceholder("people", "f4"), platform: "Instagram", creatorType: "Mid-Tier", language: "Tamil" },
+  { _id: "f5", _creationTime: 0, name: "Kabir Singh", category: "Travel", state: "Punjab", city: "Chandigarh", followers: "680K", engagementRate: "6.2%", profileImage: pickPlaceholder("people", "f5"), platform: "Instagram", creatorType: "Macro", language: "Punjabi" },
+  { _id: "f6", _creationTime: 0, name: "Vivaan Malhotra", category: "Comedy & Entertainment", state: "Uttar Pradesh", city: "Lucknow", followers: "2.1M", engagementRate: "9.2%", profileImage: pickPlaceholder("people", "f6"), platform: "Instagram", creatorType: "Mega", language: "Hindi" },
 ];
 
 const CATEGORIES = [
@@ -64,6 +66,7 @@ export default function VerifiedCreatorNetwork() {
   });
 
   const hasCreators = creators !== undefined && creators.length > 0;
+  const displayCreators = hasCreators ? creators : FALLBACK_CREATORS;
 
   return (
     <section className="py-20 relative" id="marketplace">
@@ -191,27 +194,9 @@ export default function VerifiedCreatorNetwork() {
               <Skeleton key={i} className="h-56 rounded-2xl" />
             ))}
           </div>
-        ) : !hasCreators ? (
-          <div className="py-16 text-center rounded-2xl border border-border/30 bg-card/20">
-            <BadgeCheck className="w-8 h-8 text-primary mx-auto mb-3 opacity-50" />
-            <p className="font-semibold text-foreground mb-1">
-              25,000+ creators in our database
-            </p>
-            <p className="text-muted-foreground text-sm mb-4">
-              Our verified creator roster is curated and updated continuously. Contact us to request a custom creator brief for your campaign.
-            </p>
-            <button
-              onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="text-primary text-sm underline underline-offset-2 cursor-pointer hover:opacity-80 transition-opacity"
-            >
-              Request a creator brief for your campaign →
-            </button>
-          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {creators.map((c, i) => {
-              const initials = c.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-              const gradient = gradients[i % gradients.length];
+            {displayCreators.map((c, i) => {
               return (
                 <motion.div
                   key={c._id}
@@ -223,13 +208,13 @@ export default function VerifiedCreatorNetwork() {
                 >
                   {/* Avatar + name */}
                   <div className="flex items-center gap-3 mb-4">
-                    {c.profileImage ? (
-                      <img src={c.profileImage} alt={c.name} loading="lazy" className="w-12 h-12 rounded-xl object-cover shrink-0 border border-border/40" />
-                    ) : (
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white font-black text-sm shrink-0`}>
-                        {initials}
-                      </div>
-                    )}
+                    <img
+                      src={c.profileImage || pickPlaceholder("people", c._id)}
+                      onError={onImageError("people", c._id)}
+                      alt={c.name}
+                      loading="lazy"
+                      className="w-12 h-12 rounded-xl object-cover shrink-0 border border-border/40"
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <div className="font-bold text-foreground truncate">{c.name}</div>
