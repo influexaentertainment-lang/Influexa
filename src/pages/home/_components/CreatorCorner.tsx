@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { influencersApi } from "@/lib/api/influencers";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BadgeCheck, MapPin, TrendingUp, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
 const NICHES = [
   "All",
@@ -228,12 +229,6 @@ export default function CreatorCorner() {
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {creators.map((creator, i) => {
-                const initials = creator.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")
-                  .slice(0, 2)
-                  .toUpperCase();
                 const gradient = gradients[i % gradients.length];
 
                 return (
@@ -251,22 +246,15 @@ export default function CreatorCorner() {
                     <div className="p-5">
                       {/* Avatar + name */}
                       <div className="flex items-center gap-3 mb-4">
-                        {creator.profileImage ? (
-                          <img
-                            src={creator.profileImage}
-                            alt={creator.name}
-                            width={56}
-                            height={56}
-                            loading="lazy"
-                            className="w-14 h-14 rounded-xl object-cover shrink-0 border-2 border-border/40 group-hover/card:border-primary/40 transition-colors"
-                          />
-                        ) : (
-                          <div
-                            className={`w-14 h-14 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white font-black text-base shrink-0`}
-                          >
-                            {initials}
-                          </div>
-                        )}
+                        <img
+                          src={creator.profileImage || pickPlaceholder("people", creator._id)}
+                          onError={onImageError("people", creator._id)}
+                          alt={creator.name}
+                          width={56}
+                          height={56}
+                          loading="lazy"
+                          className="w-14 h-14 rounded-xl object-cover shrink-0 border-2 border-border/40 group-hover/card:border-primary/40 transition-colors"
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-foreground truncate text-sm">

@@ -1,15 +1,21 @@
 import { motion } from "motion/react";
 import { useQuery } from "@tanstack/react-query";
-import { teamApi } from "@/lib/api/team";
+import { teamApi, type TeamMember } from "@/lib/api/team";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { ExternalLink } from "lucide-react";
 import { onImageError, pickPlaceholder } from "@/lib/placeholderImages";
 
+// Shown only when the database has no active team members yet
+const FALLBACK_TEAM: TeamMember[] = [
+  { _id: "f1", _creationTime: 0, name: "Aditi Sharma", designation: "Founder & CEO", photo: pickPlaceholder("people", "f1"), bio: "10+ years scaling influencer-led growth for D2C and entertainment brands." },
+  { _id: "f2", _creationTime: 0, name: "Rohan Mehta", designation: "Head of Strategy", photo: pickPlaceholder("people", "f2"), bio: "Turns campaign briefs into data-backed creator strategy." },
+  { _id: "f3", _creationTime: 0, name: "Priya Nair", designation: "Creative Director", photo: pickPlaceholder("people", "f3"), bio: "Leads brand storytelling across every campaign we ship." },
+  { _id: "f4", _creationTime: 0, name: "Karan Verma", designation: "Talent Partnerships Lead", photo: pickPlaceholder("people", "f4"), bio: "Manages relationships across our 25,000+ creator network." },
+];
+
 export default function Team() {
   const { data: members } = useQuery({ queryKey: ["team", "list"], queryFn: teamApi.list });
-
-  // Don't render section if there are no team members at all (section is optional)
-  if (members !== undefined && members.length === 0) return null;
+  const displayMembers = members && members.length > 0 ? members : FALLBACK_TEAM;
 
   return (
     <section className="py-16" id="team">
@@ -49,7 +55,7 @@ export default function Team() {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-            {members.map((m, i) => {
+            {displayMembers.map((m, i) => {
               return (
                 <motion.div
                   key={m._id}

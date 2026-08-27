@@ -92,6 +92,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <img
             src="https://hercules-cdn.com/file_2DeMr9YhCj0UvdcNzvdJCnrV"
+            onError={(e) => { e.currentTarget.style.display = "none"; }}
             alt="Influexa Entertainment"
             width={120}
             height={36}

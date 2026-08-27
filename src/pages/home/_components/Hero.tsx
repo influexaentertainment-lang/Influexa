@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { onImageError } from "@/lib/placeholderImages";
 
 const tags = [
 "Bollywood Promos",
@@ -83,6 +84,7 @@ export default function Hero() {
             
             <img
               src={slides[current].url}
+              onError={onImageError("workplace", slides[current].label)}
               alt={slides[current].label}
               width={1920}
               height={1080}

@@ -41,6 +41,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <img
                 src="https://hercules-cdn.com/file_2DeMr9YhCj0UvdcNzvdJCnrV"
+                onError={(e) => { e.currentTarget.style.display = "none"; }}
                 alt="Influexa Entertainment"
                 width={133}
                 height={40}
