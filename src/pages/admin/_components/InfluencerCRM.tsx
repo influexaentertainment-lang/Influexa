@@ -24,15 +24,15 @@ const EMPTY: InfluencerForm = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  active: "bg-green-500/20 text-green-400 border-green-500/30",
-  inactive: "bg-gray-500/20 text-gray-400 border-gray-500/30",
-  blacklisted: "bg-red-500/20 text-red-400 border-red-500/30",
+  active: "bg-green-500/10 text-green-700 border-green-500/30",
+  inactive: "bg-gray-500/10 text-gray-700 border-gray-500/30",
+  blacklisted: "bg-red-500/10 text-red-700 border-red-500/30",
 };
 
 const AVAILABILITY_COLORS: Record<string, string> = {
-  available: "bg-green-500/20 text-green-400 border-green-500/30",
-  busy: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
-  on_leave: "bg-gray-500/20 text-gray-400 border-gray-500/30",
+  available: "bg-green-500/10 text-green-700 border-green-500/30",
+  busy: "bg-yellow-500/10 text-yellow-700 border-yellow-500/30",
+  on_leave: "bg-gray-500/10 text-gray-700 border-gray-500/30",
 };
 
 const CATEGORIES = [
@@ -236,19 +236,19 @@ export default function InfluencerCRM() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl font-bold text-white">Influencer CRM</h2>
-          <p className="text-gray-400 text-sm">Manage India's largest verified creator network</p>
+          <h2 className="text-2xl font-bold text-foreground">Influencer CRM</h2>
+          <p className="text-muted-foreground text-sm">Manage India's largest verified creator network</p>
         </div>
         <div className="flex gap-2">
           <Button
             variant="ghost"
-            className="border border-gray-700 text-gray-300 hover:text-white"
+            className="border border-border text-muted-foreground hover:text-foreground"
             onClick={() => filtered.length > 0 && exportToCSV(filtered)}
             disabled={!filtered.length}
           >
             <Download className="w-4 h-4 mr-2" /> Export CSV
           </Button>
-          <Button onClick={openCreate} className="bg-violet-600 hover:bg-violet-700">
+          <Button onClick={openCreate}>
             <Plus className="w-4 h-4 mr-2" /> Add Creator
           </Button>
         </div>
@@ -257,16 +257,16 @@ export default function InfluencerCRM() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: "Total", value: stats?.total ?? 0, icon: Users, color: "text-violet-400" },
-          { label: "Active", value: stats?.active ?? 0, icon: CheckCircle, color: "text-green-400" },
-          { label: "Inactive", value: stats?.inactive ?? 0, icon: XCircle, color: "text-gray-400" },
-          { label: "In Network", value: stats?.inNetwork ?? 0, icon: Star, color: "text-blue-400" },
+          { label: "Total", value: stats?.total ?? 0, icon: Users, color: "text-primary" },
+          { label: "Active", value: stats?.active ?? 0, icon: CheckCircle, color: "text-green-700" },
+          { label: "Inactive", value: stats?.inactive ?? 0, icon: XCircle, color: "text-muted-foreground" },
+          { label: "In Network", value: stats?.inNetwork ?? 0, icon: Star, color: "text-blue-700" },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-gray-900 border border-gray-800 rounded-lg p-3 flex items-center gap-3">
+          <div key={label} className="bg-card border border-border rounded-lg p-3 flex items-center gap-3 shadow-sm">
             <Icon className={`w-5 h-5 ${color}`} />
             <div>
-              <div className="text-xl font-bold text-white">{value}</div>
-              <div className="text-xs text-gray-400">{label}</div>
+              <div className="text-xl font-bold text-foreground">{value}</div>
+              <div className="text-xs text-muted-foreground">{label}</div>
             </div>
           </div>
         ))}
@@ -275,29 +275,29 @@ export default function InfluencerCRM() {
       {/* Search + filter row */}
       <div className="flex gap-2 flex-wrap">
         <div className="relative flex-1 min-w-48">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, category, state, language, Instagram..."
-            className="pl-10 bg-gray-900 border-gray-700"
+            className="pl-10 bg-card border-border"
           />
         </div>
         <Button
           variant="ghost"
-          className={`border cursor-pointer ${activeFilterCount > 0 ? "border-violet-500 text-violet-400" : "border-gray-700 text-gray-400"} hover:text-white`}
+          className={`border cursor-pointer ${activeFilterCount > 0 ? "border-primary text-primary" : "border-border text-muted-foreground"} hover:text-foreground`}
           onClick={() => setShowFilters(!showFilters)}
         >
           <Filter className="w-4 h-4 mr-2" />
           Filters
           {activeFilterCount > 0 && (
-            <span className="ml-1 bg-violet-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+            <span className="ml-1 bg-primary text-primary-foreground text-xs rounded-full w-4 h-4 flex items-center justify-center">
               {activeFilterCount}
             </span>
           )}
         </Button>
         {activeFilterCount > 0 && (
-          <Button variant="ghost" size="icon" onClick={clearFilters} className="text-gray-400 hover:text-white border border-gray-700 cursor-pointer">
+          <Button variant="ghost" size="icon" onClick={clearFilters} className="text-muted-foreground hover:text-foreground border border-border cursor-pointer">
             <X className="w-4 h-4" />
           </Button>
         )}
@@ -305,11 +305,11 @@ export default function InfluencerCRM() {
 
       {/* Expandable filter panel */}
       {showFilters && (
-        <div className="bg-gray-900 border border-gray-800 rounded-lg p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-card border border-border rounded-lg p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Status</Label>
+            <Label className="text-xs text-muted-foreground">Status</Label>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Statuses</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
@@ -319,9 +319,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Platform</Label>
+            <Label className="text-xs text-muted-foreground">Platform</Label>
             <Select value={filterPlatform} onValueChange={setFilterPlatform}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Platforms</SelectItem>
                 {PLATFORMS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
@@ -329,9 +329,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Creator Tier</Label>
+            <Label className="text-xs text-muted-foreground">Creator Tier</Label>
             <Select value={filterTier} onValueChange={setFilterTier}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Tiers</SelectItem>
                 {CREATOR_TIERS.map((t) => (
@@ -341,9 +341,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Gender</Label>
+            <Label className="text-xs text-muted-foreground">Gender</Label>
             <Select value={filterGender} onValueChange={setFilterGender}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Genders</SelectItem>
                 {GENDERS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
@@ -351,9 +351,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Category</Label>
+            <Label className="text-xs text-muted-foreground">Category</Label>
             <Select value={filterCategory} onValueChange={setFilterCategory}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Categories</SelectItem>
                 {CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -361,9 +361,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs text-gray-400">Language</Label>
+            <Label className="text-xs text-muted-foreground">Language</Label>
             <Select value={filterLanguage} onValueChange={setFilterLanguage}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Languages</SelectItem>
                 {LANGUAGES.map((l) => <SelectItem key={l} value={l}>{l}</SelectItem>)}
@@ -371,9 +371,9 @@ export default function InfluencerCRM() {
             </Select>
           </div>
           <div className="space-y-1 col-span-2">
-            <Label className="text-xs text-gray-400">State</Label>
+            <Label className="text-xs text-muted-foreground">State</Label>
             <Select value={filterState} onValueChange={setFilterState}>
-              <SelectTrigger className="bg-gray-800 border-gray-700 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="bg-muted border-border text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All States</SelectItem>
                 {STATES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
@@ -384,24 +384,24 @@ export default function InfluencerCRM() {
       )}
 
       {/* Results count */}
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-muted-foreground">
         Showing {filtered.length} of {all?.length ?? 0} creators
       </div>
 
       {/* Influencer list */}
       <div className="space-y-2">
         {filtered.map((inf) => (
-          <div key={inf._id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 flex items-start gap-4 hover:border-gray-700 transition-colors">
+          <div key={inf._id} className="bg-card border border-border rounded-lg p-4 flex items-start gap-4 hover:border-primary/30 transition-colors shadow-sm">
             {inf.profileImage ? (
               <img src={inf.profileImage} alt={inf.name} loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0" />
             ) : (
-              <div className="w-12 h-12 rounded-full bg-violet-500/20 flex items-center justify-center text-violet-400 font-bold text-lg shrink-0">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg shrink-0">
                 {inf.name[0]}
               </div>
             )}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-white">{inf.name}</span>
+                <span className="font-semibold text-foreground">{inf.name}</span>
                 <Badge className={`text-xs border ${STATUS_COLORS[inf.status] ?? ""}`}>{inf.status}</Badge>
                 {inf.availabilityStatus && (
                   <Badge className={`text-xs border ${AVAILABILITY_COLORS[inf.availabilityStatus] ?? ""}`}>
@@ -409,18 +409,18 @@ export default function InfluencerCRM() {
                   </Badge>
                 )}
                 {inf.showInMarketplace && (
-                  <Badge className="text-xs bg-blue-500/20 text-blue-400 border-blue-500/30">Verified Network</Badge>
+                  <Badge className="text-xs bg-blue-500/10 text-blue-700 border-blue-500/30">Verified Network</Badge>
                 )}
                 {inf.showInCreatorCorner && (
-                  <Badge className="text-xs bg-amber-500/20 text-amber-400 border-amber-500/30">Creator Corner</Badge>
+                  <Badge className="text-xs bg-amber-500/10 text-amber-700 border-amber-500/30">Creator Corner</Badge>
                 )}
                 {inf.creatorType && (
-                  <Badge className="text-xs bg-purple-500/20 text-purple-400 border-purple-500/30">
+                  <Badge className="text-xs bg-purple-500/10 text-purple-700 border-purple-500/30">
                     {inf.creatorType}
                   </Badge>
                 )}
               </div>
-              <div className="text-sm text-gray-400 mt-0.5">
+              <div className="text-sm text-muted-foreground mt-0.5">
                 {inf.category}
                 {inf.niche ? ` · ${inf.niche}` : ""}
                 {inf.platform ? ` · ${inf.platform}` : ""}
@@ -432,7 +432,7 @@ export default function InfluencerCRM() {
                 {inf.gender ? ` · ${inf.gender}` : ""}
               </div>
               {(inf.costPerReel || inf.costPerPost) && (
-                <div className="text-xs text-gray-500 mt-1">
+                <div className="text-xs text-muted-foreground mt-1">
                   {inf.costPerReel && <span className="mr-3">Reel: ₹{inf.costPerReel}</span>}
                   {inf.costPerStory && <span className="mr-3">Story: ₹{inf.costPerStory}</span>}
                   {inf.costPerPost && <span>Post: ₹{inf.costPerPost}</span>}
@@ -442,33 +442,33 @@ export default function InfluencerCRM() {
                 {inf.instagram && (
                   <a href={inf.instagram.startsWith("http") ? inf.instagram : `https://instagram.com/${inf.instagram}`}
                     target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-pink-400 text-xs hover:underline">
+                    className="flex items-center gap-1 text-pink-600 text-xs hover:underline">
                     <ExternalLink className="w-3 h-3" /> Instagram
                   </a>
                 )}
                 {inf.youtube && (
                   <a href={inf.youtube.startsWith("http") ? inf.youtube : `https://youtube.com/${inf.youtube}`}
                     target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-red-400 text-xs hover:underline">
+                    className="flex items-center gap-1 text-red-600 text-xs hover:underline">
                     <ExternalLink className="w-3 h-3" /> YouTube
                   </a>
                 )}
-                {inf.email && <span className="text-gray-500 text-xs">{inf.email}</span>}
-                {inf.phone && <span className="text-gray-500 text-xs">{inf.phone}</span>}
+                {inf.email && <span className="text-muted-foreground text-xs">{inf.email}</span>}
+                {inf.phone && <span className="text-muted-foreground text-xs">{inf.phone}</span>}
               </div>
             </div>
             <div className="flex gap-1 shrink-0">
               <Button variant="ghost" size="icon" onClick={() => openEdit(inf)} className="cursor-pointer">
-                <Pencil className="w-4 h-4 text-gray-400" />
+                <Pencil className="w-4 h-4 text-muted-foreground" />
               </Button>
               <Button variant="ghost" size="icon" onClick={() => handleDelete(inf._id)} className="cursor-pointer">
-                <Trash2 className="w-4 h-4 text-red-400" />
+                <Trash2 className="w-4 h-4 text-destructive" />
               </Button>
             </div>
           </div>
         ))}
         {filtered.length === 0 && (
-          <div className="text-center py-16 text-gray-500">
+          <div className="text-center py-16 text-muted-foreground">
             {all?.length === 0 ? "No creators yet. Add your first creator!" : "No creators match your filters."}
           </div>
         )}
@@ -476,7 +476,7 @@ export default function InfluencerCRM() {
 
       {/* Add / Edit Dialog */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-card border-border text-foreground max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Creator" : "Add Creator"}</DialogTitle>
           </DialogHeader>
@@ -484,19 +484,19 @@ export default function InfluencerCRM() {
             <div className="col-span-2 space-y-2">
               <Label>Full Name *</Label>
               <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="Creator full name" />
+                className="bg-muted border-border" placeholder="Creator full name" />
             </div>
             <div className="space-y-2">
               <Label>Category *</Label>
               <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue /></SelectTrigger>
                 <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
               <Label>Platform</Label>
               <Select value={form.platform ?? "none"} onValueChange={(v) => setForm({ ...form, platform: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select platform" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select platform" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select platform</SelectItem>
                   {PLATFORMS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
@@ -506,7 +506,7 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>Creator Tier</Label>
               <Select value={form.creatorType ?? "none"} onValueChange={(v) => setForm({ ...form, creatorType: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select tier" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select tier" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select tier</SelectItem>
                   {CREATOR_TIERS.map((t) => <SelectItem key={t} value={t}>{t} ({TIER_RANGES[t]})</SelectItem>)}
@@ -516,7 +516,7 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>Gender</Label>
               <Select value={form.gender ?? "none"} onValueChange={(v) => setForm({ ...form, gender: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select gender" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select gender" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select gender</SelectItem>
                   {GENDERS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
@@ -526,7 +526,7 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>Language</Label>
               <Select value={form.language ?? "none"} onValueChange={(v) => setForm({ ...form, language: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select language" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select language" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select language</SelectItem>
                   {LANGUAGES.map((l) => <SelectItem key={l} value={l}>{l}</SelectItem>)}
@@ -536,7 +536,7 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>State</Label>
               <Select value={form.state ?? "none"} onValueChange={(v) => setForm({ ...form, state: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select state" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select state" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select state</SelectItem>
                   {STATES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
@@ -546,57 +546,57 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>City</Label>
               <Input value={form.city ?? ""} onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. Noida" />
+                className="bg-muted border-border" placeholder="e.g. Noida" />
             </div>
             <div className="space-y-2">
               <Label>Followers *</Label>
               <Input value={form.followers} onChange={(e) => setForm({ ...form, followers: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 250K" />
+                className="bg-muted border-border" placeholder="e.g. 250K" />
             </div>
             <div className="space-y-2">
               <Label>Engagement Rate</Label>
               <Input value={form.engagementRate ?? ""} onChange={(e) => setForm({ ...form, engagementRate: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 5.2%" />
+                className="bg-muted border-border" placeholder="e.g. 5.2%" />
             </div>
             <div className="space-y-2">
               <Label>Cost Per Reel (₹)</Label>
               <Input value={form.costPerReel ?? ""} onChange={(e) => setForm({ ...form, costPerReel: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 15,000" />
+                className="bg-muted border-border" placeholder="e.g. 15,000" />
             </div>
             <div className="space-y-2">
               <Label>Cost Per Story (₹)</Label>
               <Input value={form.costPerStory ?? ""} onChange={(e) => setForm({ ...form, costPerStory: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 5,000" />
+                className="bg-muted border-border" placeholder="e.g. 5,000" />
             </div>
             <div className="space-y-2">
               <Label>Cost Per Post (₹)</Label>
               <Input value={form.costPerPost ?? ""} onChange={(e) => setForm({ ...form, costPerPost: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 10,000" />
+                className="bg-muted border-border" placeholder="e.g. 10,000" />
             </div>
             <div className="space-y-2">
               <Label>Instagram URL</Label>
               <Input value={form.instagram ?? ""} onChange={(e) => setForm({ ...form, instagram: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="https://instagram.com/..." />
+                className="bg-muted border-border" placeholder="https://instagram.com/..." />
             </div>
             <div className="space-y-2">
               <Label>YouTube URL</Label>
               <Input value={form.youtube ?? ""} onChange={(e) => setForm({ ...form, youtube: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="https://youtube.com/..." />
+                className="bg-muted border-border" placeholder="https://youtube.com/..." />
             </div>
             <div className="space-y-2">
               <Label>Email</Label>
               <Input value={form.email ?? ""} onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="creator@email.com" />
+                className="bg-muted border-border" placeholder="creator@email.com" />
             </div>
             <div className="space-y-2">
               <Label>Phone</Label>
               <Input value={form.phone ?? ""} onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="+91 XXXXX XXXXX" />
+                className="bg-muted border-border" placeholder="+91 XXXXX XXXXX" />
             </div>
             <div className="space-y-2">
               <Label>Availability</Label>
               <Select value={form.availabilityStatus ?? "none"} onValueChange={(v) => setForm({ ...form, availabilityStatus: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select availability" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select availability" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select availability</SelectItem>
                   <SelectItem value="available">Available</SelectItem>
@@ -608,7 +608,7 @@ export default function InfluencerCRM() {
             <div className="space-y-2">
               <Label>Status</Label>
               <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as Influencer["status"] })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="inactive">Inactive</SelectItem>
@@ -619,17 +619,17 @@ export default function InfluencerCRM() {
             <div className="col-span-2 space-y-2">
               <Label>Profile Image URL</Label>
               <Input value={form.profileImage ?? ""} onChange={(e) => setForm({ ...form, profileImage: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="https://..." />
+                className="bg-muted border-border" placeholder="https://..." />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Bio</Label>
               <Textarea value={form.bio ?? ""} onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={2} placeholder="Short bio about this creator..." />
+                className="bg-muted border-border" rows={2} placeholder="Short bio about this creator..." />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Niche (Creator Corner Category)</Label>
               <Select value={form.niche ?? "none"} onValueChange={(v) => setForm({ ...form, niche: v === "none" ? undefined : v })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue placeholder="Select niche" /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue placeholder="Select niche" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Select niche</SelectItem>
                   {NICHES.map((n) => <SelectItem key={n} value={n}>{n}</SelectItem>)}
@@ -651,7 +651,7 @@ export default function InfluencerCRM() {
           </div>
           <div className="flex gap-3 pt-4">
             <Button variant="ghost" onClick={() => setOpen(false)} className="flex-1 cursor-pointer">Cancel</Button>
-            <Button onClick={handleSave} className="flex-1 bg-violet-600 hover:bg-violet-700 cursor-pointer">Save</Button>
+            <Button onClick={handleSave} className="flex-1 cursor-pointer">Save</Button>
           </div>
         </DialogContent>
       </Dialog>

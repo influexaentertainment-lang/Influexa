@@ -84,59 +84,59 @@ export default function TestimonialManager() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Testimonials</h2>
-          <p className="text-gray-400 text-sm">Manage client reviews and testimonials</p>
+          <h2 className="text-2xl font-bold text-foreground">Testimonials</h2>
+          <p className="text-muted-foreground text-sm">Manage client reviews and testimonials</p>
         </div>
-        <Button onClick={openCreate} className="bg-violet-600 hover:bg-violet-700">
+        <Button onClick={openCreate}>
           <Plus className="w-4 h-4 mr-2" /> Add Testimonial
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {testimonials?.map((t) => (
-          <div key={t._id} className="bg-gray-900 border border-gray-800 rounded-lg p-4">
+          <div key={t._id} className="bg-card border border-border rounded-lg p-4 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 {t.photo ? (
                   <img src={t.photo} alt={t.clientName} className="w-10 h-10 rounded-full object-cover" />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center text-violet-400 font-bold">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                     {(t.clientName ?? t.name ?? "?")[0]}
                   </div>
                 )}
                 <div>
-                  <div className="font-semibold text-white text-sm">{t.clientName ?? t.name}</div>
-                  <div className="text-xs text-gray-400">
+                  <div className="font-semibold text-foreground text-sm">{t.clientName ?? t.name}</div>
+                  <div className="text-xs text-muted-foreground">
                     {t.designation ?? t.role}{t.company ? ` · ${t.company}` : ""}
                   </div>
                 </div>
               </div>
               <div className="flex gap-1 shrink-0">
                 <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEdit(t as Testimonial)}>
-                  <Pencil className="w-3 h-3 text-gray-400" />
+                  <Pencil className="w-3 h-3 text-muted-foreground" />
                 </Button>
                 <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleDelete(t._id)}>
-                  <Trash2 className="w-3 h-3 text-red-400" />
+                  <Trash2 className="w-3 h-3 text-destructive" />
                 </Button>
               </div>
             </div>
             {t.rating && (
               <div className="flex gap-0.5 mt-2">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className={`w-3 h-3 ${i < (t.rating ?? 0) ? "text-yellow-400 fill-yellow-400" : "text-gray-600"}`} />
+                  <Star key={i} className={`w-3 h-3 ${i < (t.rating ?? 0) ? "text-yellow-500 fill-yellow-500" : "text-muted-foreground/70"}`} />
                 ))}
               </div>
             )}
-            <p className="text-gray-300 text-sm mt-2 line-clamp-3">{t.review ?? t.quote}</p>
+            <p className="text-muted-foreground text-sm mt-2 line-clamp-3">{t.review ?? t.quote}</p>
           </div>
         ))}
         {testimonials?.length === 0 && (
-          <div className="col-span-2 text-center py-12 text-gray-500">No testimonials yet.</div>
+          <div className="col-span-2 text-center py-12 text-muted-foreground">No testimonials yet.</div>
         )}
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-lg">
+        <DialogContent className="bg-card border-border text-foreground max-w-lg">
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Testimonial" : "Add Testimonial"}</DialogTitle>
           </DialogHeader>
@@ -145,34 +145,34 @@ export default function TestimonialManager() {
               <div className="space-y-2">
                 <Label>Client Name *</Label>
                 <Input value={form.clientName} onChange={(e) => setForm({ ...form, clientName: e.target.value })}
-                  className="bg-gray-800 border-gray-700" placeholder="John Smith" />
+                  className="bg-muted border-border" placeholder="John Smith" />
               </div>
               <div className="space-y-2">
                 <Label>Company</Label>
                 <Input value={form.company ?? ""} onChange={(e) => setForm({ ...form, company: e.target.value })}
-                  className="bg-gray-800 border-gray-700" placeholder="Brand name" />
+                  className="bg-muted border-border" placeholder="Brand name" />
               </div>
               <div className="space-y-2">
                 <Label>Designation</Label>
                 <Input value={form.designation ?? ""} onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                  className="bg-gray-800 border-gray-700" placeholder="Marketing Head" />
+                  className="bg-muted border-border" placeholder="Marketing Head" />
               </div>
               <div className="space-y-2">
                 <Label>Rating (1-5)</Label>
                 <Input type="number" min={1} max={5} value={form.rating ?? 5}
                   onChange={(e) => setForm({ ...form, rating: parseInt(e.target.value) })}
-                  className="bg-gray-800 border-gray-700" />
+                  className="bg-muted border-border" />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Photo URL</Label>
               <Input value={form.photo ?? ""} onChange={(e) => setForm({ ...form, photo: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="https://..." />
+                className="bg-muted border-border" placeholder="https://..." />
             </div>
             <div className="space-y-2">
               <Label>Review *</Label>
               <Textarea value={form.review} onChange={(e) => setForm({ ...form, review: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={3} />
+                className="bg-muted border-border" rows={3} />
             </div>
             <div className="flex items-center gap-3">
               <input type="checkbox" id="t-featured" checked={form.featured ?? true}
@@ -183,7 +183,7 @@ export default function TestimonialManager() {
           </div>
           <div className="flex gap-3 pt-4">
             <Button variant="ghost" onClick={() => setOpen(false)} className="flex-1">Cancel</Button>
-            <Button onClick={handleSave} className="flex-1 bg-violet-600 hover:bg-violet-700">Save</Button>
+            <Button onClick={handleSave} className="flex-1">Save</Button>
           </div>
         </DialogContent>
       </Dialog>

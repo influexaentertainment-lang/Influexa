@@ -92,7 +92,7 @@ export default function Hero() {
         </AnimatePresence>
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,oklch(0.4_0.28_300/0.35),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,oklch(0.44_0.16_303.4/0.16),transparent)]" />
       </div>
 
       {/* Grid overlay */}
@@ -100,7 +100,7 @@ export default function Hero() {
         className="absolute inset-0 opacity-5"
         style={{
           backgroundImage:
-          "linear-gradient(oklch(0.65 0.28 300 / 0.3) 1px, transparent 1px), linear-gradient(90deg, oklch(0.65 0.28 300 / 0.3) 1px, transparent 1px)",
+          "linear-gradient(oklch(0.44 0.16 303.4 / 0.15) 1px, transparent 1px), linear-gradient(90deg, oklch(0.44 0.16 303.4 / 0.15) 1px, transparent 1px)",
           backgroundSize: "60px 60px"
         }} />
       
@@ -213,7 +213,7 @@ export default function Hero() {
             onClick={() => {
               document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-base hover:opacity-90 transition-all hover:scale-105 cursor-pointer shadow-[0_0_30px_oklch(0.65_0.28_300/0.4)]">
+            className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-base hover:opacity-90 transition-all hover:scale-105 cursor-pointer shadow-[0_8px_30px_oklch(0.44_0.16_303.4/0.35)]">
             
             Start a Campaign
           </button>

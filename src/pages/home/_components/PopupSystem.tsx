@@ -142,7 +142,7 @@ export default function PopupSystem() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/50 backdrop-blur-sm"
           onClick={(e) => { if (e.target === e.currentTarget) closePopup(); }}
         >
           <motion.div
@@ -151,20 +151,18 @@ export default function PopupSystem() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
-            className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-border"
             style={{
-              background: "linear-gradient(135deg, rgba(15,10,30,0.97) 0%, rgba(30,10,60,0.97) 100%)",
-              border: "1px solid rgba(139,92,246,0.35)",
-              backdropFilter: "blur(24px)",
+              background: "linear-gradient(135deg, oklch(1 0 0) 0%, oklch(0.97 0.015 303.4) 100%)",
             }}
           >
-            {/* Purple glow top */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 rounded-full bg-gradient-to-r from-violet-500 via-purple-400 to-violet-500" />
+            {/* Accent glow top */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 rounded-full bg-gradient-to-r from-primary via-accent to-primary" />
 
             {/* Close button */}
             <button
               onClick={closePopup}
-              className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors cursor-pointer z-10"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors cursor-pointer z-10"
             >
               <X className="w-5 h-5" />
             </button>
@@ -180,14 +178,11 @@ export default function PopupSystem() {
                   <div className="w-16 h-16 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center mx-auto">
                     <span className="text-3xl">✅</span>
                   </div>
-                  <h3 className="text-2xl font-black text-white">Thank You!</h3>
-                  <p className="text-white/70 text-sm leading-relaxed">
+                  <h3 className="text-2xl font-black text-foreground">Thank You!</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
                     Our team will contact you within 24 hours regarding your campaign requirements.
                   </p>
-                  <Button
-                    onClick={closePopup}
-                    className="w-full bg-violet-600 hover:bg-violet-700 text-white font-bold"
-                  >
+                  <Button onClick={closePopup} className="w-full font-bold">
                     Close
                   </Button>
                 </motion.div>
@@ -195,47 +190,47 @@ export default function PopupSystem() {
                 // ── Exit Intent ──
                 <div className="text-center space-y-5">
                   <div className="text-4xl">✋</div>
-                  <h3 className="text-2xl font-black text-white">{settings.exitIntentTitle}</h3>
-                  <p className="text-white/70 text-sm leading-relaxed">{settings.exitIntentText}</p>
+                  <h3 className="text-2xl font-black text-foreground">{settings.exitIntentTitle}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{settings.exitIntentText}</p>
                   <Button
                     onClick={() => setPopupType("timed")}
-                    className="w-full bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-700 hover:to-purple-800 text-white font-bold py-3"
+                    className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-bold py-3"
                   >
                     {settings.exitIntentCta}
                   </Button>
-                  <button onClick={closePopup} className="text-white/30 hover:text-white/60 text-xs cursor-pointer transition-colors">
+                  <button onClick={closePopup} className="text-muted-foreground/60 hover:text-muted-foreground text-xs cursor-pointer transition-colors">
                     No thanks, I'll pass
                   </button>
                 </div>
               ) : (
                 // ── Main Popup ──
                 <div className="space-y-5">
-                  <div className="flex items-center gap-2 text-violet-400">
+                  <div className="flex items-center gap-2 text-primary">
                     <Rocket className="w-5 h-5" />
                     <span className="text-xs font-bold uppercase tracking-widest">Influexa</span>
                   </div>
-                  <h3 className="text-2xl font-black text-white leading-tight">{settings.title}</h3>
-                  <p className="text-white/65 text-sm leading-relaxed">{settings.text}</p>
+                  <h3 className="text-2xl font-black text-foreground leading-tight">{settings.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{settings.text}</p>
 
                   <form onSubmit={handleSubmit} className="space-y-3">
                     <Input
                       placeholder="Your Name *"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-violet-500"
+                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground/60 focus-visible:border-primary"
                       required
                     />
                     <Input
                       placeholder="Company Name"
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-violet-500"
+                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground/60 focus-visible:border-primary"
                     />
                     <Input
                       placeholder="Phone Number *"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-violet-500"
+                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground/60 focus-visible:border-primary"
                       required
                     />
                     <Input
@@ -243,24 +238,24 @@ export default function PopupSystem() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-violet-500"
+                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground/60 focus-visible:border-primary"
                       required
                     />
                     <select
                       value={form.budget}
                       onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className="w-full rounded-md bg-white/5 border border-white/10 text-white/70 text-sm px-3 py-2 focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-md bg-muted border border-border text-muted-foreground text-sm px-3 py-2 focus:outline-none focus:border-primary"
                     >
                       <option value="">Campaign Budget</option>
                       {BUDGET_OPTIONS.map((b) => (
-                        <option key={b} value={b} className="bg-gray-900">{b}</option>
+                        <option key={b} value={b} className="bg-card text-foreground">{b}</option>
                       ))}
                     </select>
 
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="w-full bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-700 hover:to-purple-800 text-white font-bold py-3"
+                      className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-bold py-3"
                     >
                       {loading ? "Submitting..." : settings.cta1Label}
                     </Button>

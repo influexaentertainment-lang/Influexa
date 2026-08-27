@@ -98,27 +98,27 @@ export default function CaseStudyManager() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Case Studies</h2>
-          <p className="text-gray-400 text-sm">Showcase your best campaign results</p>
+          <h2 className="text-2xl font-bold text-foreground">Case Studies</h2>
+          <p className="text-muted-foreground text-sm">Showcase your best campaign results</p>
         </div>
-        <Button onClick={openCreate} className="bg-violet-600 hover:bg-violet-700">
+        <Button onClick={openCreate}>
           <Plus className="w-4 h-4 mr-2" /> Add Case Study
         </Button>
       </div>
 
       <div className="space-y-3">
         {results?.map((c) => (
-          <div key={c._id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 flex items-center gap-4">
+          <div key={c._id} className="bg-card border border-border rounded-lg p-4 flex items-center gap-4 shadow-sm">
             {c.coverImage && (
               <img src={c.coverImage} alt={c.title} className="w-16 h-12 object-cover rounded-md" />
             )}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-white">{c.title}</span>
+                <span className="font-semibold text-foreground">{c.title}</span>
                 {c.featured && <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />}
               </div>
-              <div className="text-sm text-gray-400">{c.brand} {c.industry ? `· ${c.industry}` : ""}</div>
-              <div className="text-xs text-gray-500 mt-1 flex gap-3">
+              <div className="text-sm text-muted-foreground">{c.brand} {c.industry ? `· ${c.industry}` : ""}</div>
+              <div className="text-xs text-muted-foreground mt-1 flex gap-3">
                 {c.reach && <span>Reach: {c.reach}</span>}
                 {c.views && <span>Views: {c.views}</span>}
                 {c.roi && <span>ROI: {c.roi}</span>}
@@ -126,24 +126,24 @@ export default function CaseStudyManager() {
             </div>
             <div className="flex gap-2">
               <Button variant="ghost" size="icon" onClick={() => openEdit(c)}>
-                <Pencil className="w-4 h-4 text-gray-400" />
+                <Pencil className="w-4 h-4 text-muted-foreground" />
               </Button>
               <Button variant="ghost" size="icon" onClick={() => handleDelete(c._id)}>
-                <Trash2 className="w-4 h-4 text-red-400" />
+                <Trash2 className="w-4 h-4 text-destructive" />
               </Button>
             </div>
           </div>
         ))}
         {results?.length === 0 && (
-          <div className="text-center py-12 text-gray-500">No case studies yet.</div>
+          <div className="text-center py-12 text-muted-foreground">No case studies yet.</div>
         )}
         {status === "CanLoadMore" && (
-          <Button variant="ghost" className="w-full text-gray-400" onClick={() => loadMore(20)}>Load more</Button>
+          <Button variant="ghost" className="w-full text-muted-foreground" onClick={() => loadMore(20)}>Load more</Button>
         )}
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-card border-border text-foreground max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Case Study" : "Add Case Study"}</DialogTitle>
           </DialogHeader>
@@ -151,67 +151,67 @@ export default function CaseStudyManager() {
             <div className="col-span-2 space-y-2">
               <Label>Title *</Label>
               <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="bg-gray-800 border-gray-700" />
+                className="bg-muted border-border" />
             </div>
             <div className="space-y-2">
               <Label>Brand *</Label>
               <Input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                className="bg-gray-800 border-gray-700" />
+                className="bg-muted border-border" />
             </div>
             <div className="space-y-2">
               <Label>Industry</Label>
               <Input value={form.industry ?? ""} onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                className="bg-gray-800 border-gray-700" />
+                className="bg-muted border-border" />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Campaign Objective</Label>
               <Textarea value={form.objective ?? ""} onChange={(e) => setForm({ ...form, objective: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={2} />
+                className="bg-muted border-border" rows={2} />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Execution Strategy</Label>
               <Textarea value={form.execution ?? ""} onChange={(e) => setForm({ ...form, execution: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={2} />
+                className="bg-muted border-border" rows={2} />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Results</Label>
               <Textarea value={form.results ?? ""} onChange={(e) => setForm({ ...form, results: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={2} />
+                className="bg-muted border-border" rows={2} />
             </div>
             <div className="space-y-2">
               <Label>Reach</Label>
               <Input value={form.reach ?? ""} onChange={(e) => setForm({ ...form, reach: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 50M" />
+                className="bg-muted border-border" placeholder="e.g. 50M" />
             </div>
             <div className="space-y-2">
               <Label>Views</Label>
               <Input value={form.views ?? ""} onChange={(e) => setForm({ ...form, views: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 12M" />
+                className="bg-muted border-border" placeholder="e.g. 12M" />
             </div>
             <div className="space-y-2">
               <Label>Engagement Rate</Label>
               <Input value={form.engagementRate ?? ""} onChange={(e) => setForm({ ...form, engagementRate: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 8.5%" />
+                className="bg-muted border-border" placeholder="e.g. 8.5%" />
             </div>
             <div className="space-y-2">
               <Label>ROI</Label>
               <Input value={form.roi ?? ""} onChange={(e) => setForm({ ...form, roi: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 3.2x" />
+                className="bg-muted border-border" placeholder="e.g. 3.2x" />
             </div>
             <div className="col-span-2 space-y-2">
               <Label>Cover Image URL</Label>
               <Input value={form.coverImage ?? ""} onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="https://..." />
+                className="bg-muted border-border" placeholder="https://..." />
             </div>
             <div className="space-y-2">
               <Label>Video Link</Label>
               <Input value={form.videoLink ?? ""} onChange={(e) => setForm({ ...form, videoLink: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="YouTube URL" />
+                className="bg-muted border-border" placeholder="YouTube URL" />
             </div>
             <div className="space-y-2">
               <Label>PDF Link</Label>
               <Input value={form.pdfLink ?? ""} onChange={(e) => setForm({ ...form, pdfLink: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="PDF URL" />
+                className="bg-muted border-border" placeholder="PDF URL" />
             </div>
             <div className="col-span-2 flex items-center gap-3">
               <input type="checkbox" id="cs-featured" checked={form.featured ?? false}
@@ -222,7 +222,7 @@ export default function CaseStudyManager() {
           </div>
           <div className="flex gap-3 pt-4">
             <Button variant="ghost" onClick={() => setOpen(false)} className="flex-1">Cancel</Button>
-            <Button onClick={handleSave} className="flex-1 bg-violet-600 hover:bg-violet-700">Save</Button>
+            <Button onClick={handleSave} className="flex-1">Save</Button>
           </div>
         </DialogContent>
       </Dialog>

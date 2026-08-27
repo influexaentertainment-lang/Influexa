@@ -15,9 +15,9 @@ const EMPTY: MediaItemInput = { mediaType: "image", url: "", active: true };
 
 const TYPE_ICONS = { image: Image, video: Video, reel: Play };
 const TYPE_COLORS: Record<string, string> = {
-  image: "bg-blue-500/20 text-blue-400",
-  video: "bg-red-500/20 text-red-400",
-  reel: "bg-pink-500/20 text-pink-400",
+  image: "bg-blue-500/10 text-blue-700",
+  video: "bg-red-500/10 text-red-700",
+  reel: "bg-pink-500/10 text-pink-700",
 };
 
 export default function MediaGalleryManager() {
@@ -106,10 +106,10 @@ export default function MediaGalleryManager() {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl font-bold text-white">Media Gallery</h2>
-          <p className="text-gray-400 text-sm">Manage images, videos, and reels</p>
+          <h2 className="text-2xl font-bold text-foreground">Media Gallery</h2>
+          <p className="text-muted-foreground text-sm">Manage images, videos, and reels</p>
         </div>
-        <Button onClick={openCreate} className="bg-violet-600 hover:bg-violet-700">
+        <Button onClick={openCreate}>
           <Plus className="w-4 h-4 mr-2" /> Add Media
         </Button>
       </div>
@@ -122,14 +122,14 @@ export default function MediaGalleryManager() {
             onClick={() => setFilterType(t)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer capitalize ${
               filterType === t
-                ? "bg-violet-600 text-white"
-                : "bg-gray-900 text-gray-400 hover:text-white border border-gray-800"
+                ? "bg-primary text-primary-foreground"
+                : "bg-card text-muted-foreground hover:text-foreground border border-border"
             }`}
           >
             {t}
           </button>
         ))}
-        <span className="ml-auto text-xs text-gray-500 self-center">{filtered.length} items</span>
+        <span className="ml-auto text-xs text-muted-foreground self-center">{filtered.length} items</span>
       </div>
 
       {/* Grid */}
@@ -140,15 +140,15 @@ export default function MediaGalleryManager() {
           return (
             <div
               key={item._id}
-              className={`bg-gray-900 border rounded-xl overflow-hidden group ${
-                item.active === false ? "border-gray-800 opacity-50" : "border-gray-700"
+              className={`bg-card border rounded-xl overflow-hidden group shadow-sm ${
+                item.active === false ? "border-border opacity-50" : "border-border"
               }`}
             >
-              <div className="relative aspect-video bg-gray-800 flex items-center justify-center">
+              <div className="relative aspect-video bg-muted flex items-center justify-center">
                 {thumb ? (
                   <img src={thumb} alt={item.title ?? ""} className="w-full h-full object-cover" />
                 ) : (
-                  <Icon className="w-8 h-8 text-gray-600" />
+                  <Icon className="w-8 h-8 text-muted-foreground/70" />
                 )}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   {item.url && (
@@ -160,20 +160,20 @@ export default function MediaGalleryManager() {
                     <Pencil className="w-4 h-4 text-white" />
                   </button>
                   <button onClick={() => handleDelete(item._id)} className="cursor-pointer">
-                    <Trash2 className="w-4 h-4 text-red-400" />
+                    <Trash2 className="w-4 h-4 text-destructive" />
                   </button>
                 </div>
               </div>
               <div className="p-2">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs text-white truncate">{item.title ?? item.campaign ?? "Untitled"}</span>
+                  <span className="text-xs text-foreground truncate">{item.title ?? item.campaign ?? "Untitled"}</span>
                   <Badge className={`text-[10px] px-1.5 py-0 shrink-0 ${TYPE_COLORS[item.mediaType]}`}>
                     {item.mediaType}
                   </Badge>
                 </div>
                 <button
                   onClick={() => toggleActive(item)}
-                  className={`mt-1 text-[10px] cursor-pointer ${item.active !== false ? "text-green-400" : "text-gray-500"}`}
+                  className={`mt-1 text-[10px] cursor-pointer ${item.active !== false ? "text-green-700" : "text-muted-foreground"}`}
                 >
                   {item.active !== false ? "● Active" : "● Hidden"}
                 </button>
@@ -182,21 +182,21 @@ export default function MediaGalleryManager() {
           );
         })}
         {filtered.length === 0 && (
-          <div className="col-span-4 text-center py-16 text-gray-500">
+          <div className="col-span-4 text-center py-16 text-muted-foreground">
             No media yet. Add images, videos, or reels.
           </div>
         )}
       </div>
 
       {status === "CanLoadMore" && (
-        <Button variant="ghost" className="w-full text-gray-400" onClick={() => loadMore(30)}>
+        <Button variant="ghost" className="w-full text-muted-foreground" onClick={() => loadMore(30)}>
           Load more
         </Button>
       )}
 
       {/* Add / Edit Dialog */}
       <Dialog open={open} onOpenChange={(v) => { if (!saving) { setOpen(v); } }}>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-lg">
+        <DialogContent className="bg-card border-border text-foreground max-w-lg">
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Media" : "Add Media"}</DialogTitle>
           </DialogHeader>
@@ -209,7 +209,7 @@ export default function MediaGalleryManager() {
                 value={form.mediaType}
                 onValueChange={(v) => setForm({ ...form, mediaType: v as MediaItem["mediaType"] })}
               >
-                <SelectTrigger className="bg-gray-800 border-gray-700">
+                <SelectTrigger className="bg-muted border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -226,7 +226,7 @@ export default function MediaGalleryManager() {
               <Input
                 value={form.url}
                 onChange={(e) => setForm({ ...form, url: e.target.value })}
-                className="bg-gray-800 border-gray-700"
+                className="bg-muted border-border"
                 placeholder="https://..."
               />
             </div>
@@ -237,7 +237,7 @@ export default function MediaGalleryManager() {
               <Input
                 value={form.thumbnailUrl ?? ""}
                 onChange={(e) => setForm({ ...form, thumbnailUrl: e.target.value })}
-                className="bg-gray-800 border-gray-700"
+                className="bg-muted border-border"
                 placeholder="https:// (optional)"
               />
             </div>
@@ -249,7 +249,7 @@ export default function MediaGalleryManager() {
                 <Input
                   value={form.title ?? ""}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="bg-gray-800 border-gray-700"
+                  className="bg-muted border-border"
                   placeholder="e.g. Diwali 2024"
                 />
               </div>
@@ -258,7 +258,7 @@ export default function MediaGalleryManager() {
                 <Input
                   value={form.campaign ?? ""}
                   onChange={(e) => setForm({ ...form, campaign: e.target.value })}
-                  className="bg-gray-800 border-gray-700"
+                  className="bg-muted border-border"
                   placeholder="e.g. Pepsi India"
                 />
               </div>
@@ -283,7 +283,7 @@ export default function MediaGalleryManager() {
             <Button variant="ghost" onClick={() => setOpen(false)} className="flex-1" disabled={saving}>
               Cancel
             </Button>
-            <Button onClick={handleSave} className="flex-1 bg-violet-600 hover:bg-violet-700" disabled={saving}>
+            <Button onClick={handleSave} className="flex-1" disabled={saving}>
               {saving ? "Saving..." : editing ? "Save Changes" : "Add"}
             </Button>
           </div>

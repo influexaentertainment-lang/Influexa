@@ -31,10 +31,10 @@ const EMPTY: FormState = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  active: "bg-green-500/20 text-green-400",
-  planning: "bg-blue-500/20 text-blue-400",
-  completed: "bg-violet-500/20 text-violet-400",
-  paused: "bg-yellow-500/20 text-yellow-400",
+  active: "bg-green-500/10 text-green-700",
+  planning: "bg-blue-500/10 text-blue-700",
+  completed: "bg-primary/10 text-primary",
+  paused: "bg-yellow-500/10 text-yellow-700",
 };
 
 export default function CampaignManager() {
@@ -112,34 +112,34 @@ export default function CampaignManager() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Campaign Management</h2>
-          <p className="text-gray-400 text-sm">Add and manage all campaigns</p>
+          <h2 className="text-2xl font-bold text-foreground">Campaign Management</h2>
+          <p className="text-muted-foreground text-sm">Add and manage all campaigns</p>
         </div>
-        <Button onClick={openCreate} className="bg-violet-600 hover:bg-violet-700">
+        <Button onClick={openCreate}>
           <Plus className="w-4 h-4 mr-2" /> Add Campaign
         </Button>
       </div>
 
       <div className="space-y-3">
         {campaigns?.map((c) => (
-          <div key={c._id} className="bg-gray-900 border border-gray-800 rounded-lg p-4 flex items-center gap-4">
+          <div key={c._id} className="bg-card border border-border rounded-lg p-4 flex items-center gap-4 shadow-sm">
             {c.imageUrl ? (
               <img src={c.imageUrl} alt={c.title} className="w-16 h-12 object-cover rounded-md shrink-0" />
             ) : (
-              <div className="w-16 h-12 rounded-md bg-gray-800 flex items-center justify-center shrink-0">
-                <ImageIcon className="w-5 h-5 text-gray-600" />
+              <div className="w-16 h-12 rounded-md bg-muted flex items-center justify-center shrink-0">
+                <ImageIcon className="w-5 h-5 text-muted-foreground/70" />
               </div>
             )}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-white truncate">{c.title}</span>
+                <span className="font-semibold text-foreground truncate">{c.title}</span>
                 {c.featured && <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />}
                 <Badge className={STATUS_COLORS[c.status] ?? ""}>{c.status}</Badge>
               </div>
-              <div className="text-sm text-gray-400 mt-1">
+              <div className="text-sm text-muted-foreground mt-1">
                 {c.brand}{c.industry ? ` · ${c.industry}` : ""}{c.budget ? ` · ₹${c.budget}` : ""}
               </div>
-              <div className="text-xs text-gray-500 mt-1 flex gap-3">
+              <div className="text-xs text-muted-foreground mt-1 flex gap-3">
                 {c.reach && <span>Reach: {c.reach}</span>}
                 {c.views && <span>Views: {c.views}</span>}
                 {c.roi && <span>ROI: {c.roi}</span>}
@@ -147,26 +147,26 @@ export default function CampaignManager() {
             </div>
             <div className="flex gap-2 shrink-0">
               <Button variant="ghost" size="icon" onClick={() => openEdit(c)}>
-                <Pencil className="w-4 h-4 text-gray-400" />
+                <Pencil className="w-4 h-4 text-muted-foreground" />
               </Button>
               <Button variant="ghost" size="icon" onClick={() => handleDelete(c._id)}>
-                <Trash2 className="w-4 h-4 text-red-400" />
+                <Trash2 className="w-4 h-4 text-destructive" />
               </Button>
             </div>
           </div>
         ))}
         {campaigns?.length === 0 && (
-          <div className="text-center py-12 text-gray-500">No campaigns yet. Add your first campaign.</div>
+          <div className="text-center py-12 text-muted-foreground">No campaigns yet. Add your first campaign.</div>
         )}
         {status === "CanLoadMore" && (
-          <Button variant="ghost" className="w-full text-gray-400" onClick={() => loadMore(20)}>
+          <Button variant="ghost" className="w-full text-muted-foreground" onClick={() => loadMore(20)}>
             Load more
           </Button>
         )}
       </div>
 
       <Dialog open={open} onOpenChange={(v) => { if (!saving) { setOpen(v); } }}>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-card border-border text-foreground max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Campaign" : "Add Campaign"}</DialogTitle>
           </DialogHeader>
@@ -176,31 +176,31 @@ export default function CampaignManager() {
             <div className="col-span-2 space-y-2">
               <Label>Campaign Name *</Label>
               <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. Brand Diwali Campaign 2024" />
+                className="bg-muted border-border" placeholder="e.g. Brand Diwali Campaign 2024" />
             </div>
 
             {/* Brand & Industry */}
             <div className="space-y-2">
               <Label>Brand *</Label>
               <Input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="Brand name" />
+                className="bg-muted border-border" placeholder="Brand name" />
             </div>
             <div className="space-y-2">
               <Label>Industry</Label>
               <Input value={form.industry ?? ""} onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. FMCG, Fashion" />
+                className="bg-muted border-border" placeholder="e.g. FMCG, Fashion" />
             </div>
 
             {/* Campaign Type & Status */}
             <div className="space-y-2">
               <Label>Campaign Type</Label>
               <Input value={form.campaignType ?? ""} onChange={(e) => setForm({ ...form, campaignType: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="Movie, Music, PR..." />
+                className="bg-muted border-border" placeholder="Movie, Music, PR..." />
             </div>
             <div className="space-y-2">
               <Label>Status</Label>
               <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as Campaign["status"] })}>
-                <SelectTrigger className="bg-gray-800 border-gray-700"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="bg-muted border-border"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="planning">Planning</SelectItem>
                   <SelectItem value="active">Active</SelectItem>
@@ -214,27 +214,27 @@ export default function CampaignManager() {
             <div className="space-y-2">
               <Label>Budget</Label>
               <Input value={form.budget ?? ""} onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 5,00,000" />
+                className="bg-muted border-border" placeholder="e.g. 5,00,000" />
             </div>
             <div className="space-y-2">
               <Label>Reach</Label>
               <Input value={form.reach ?? ""} onChange={(e) => setForm({ ...form, reach: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 50M" />
+                className="bg-muted border-border" placeholder="e.g. 50M" />
             </div>
             <div className="space-y-2">
               <Label>Views</Label>
               <Input value={form.views ?? ""} onChange={(e) => setForm({ ...form, views: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 12M" />
+                className="bg-muted border-border" placeholder="e.g. 12M" />
             </div>
             <div className="space-y-2">
               <Label>Engagement Rate</Label>
               <Input value={form.engagementRate ?? ""} onChange={(e) => setForm({ ...form, engagementRate: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 8.5%" />
+                className="bg-muted border-border" placeholder="e.g. 8.5%" />
             </div>
             <div className="space-y-2">
               <Label>ROI</Label>
               <Input value={form.roi ?? ""} onChange={(e) => setForm({ ...form, roi: e.target.value })}
-                className="bg-gray-800 border-gray-700" placeholder="e.g. 3.2x" />
+                className="bg-muted border-border" placeholder="e.g. 3.2x" />
             </div>
 
             {/* Cover Image URL */}
@@ -243,7 +243,7 @@ export default function CampaignManager() {
               <Input
                 value={form.imageUrl ?? ""}
                 onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                className="bg-gray-800 border-gray-700"
+                className="bg-muted border-border"
                 placeholder="https://..."
               />
             </div>
@@ -252,7 +252,7 @@ export default function CampaignManager() {
             <div className="col-span-2 space-y-2">
               <Label>Description</Label>
               <Textarea value={form.description ?? ""} onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="bg-gray-800 border-gray-700" rows={3} />
+                className="bg-muted border-border" rows={3} />
             </div>
 
             {/* Featured */}
@@ -268,7 +268,7 @@ export default function CampaignManager() {
             <Button variant="ghost" onClick={() => setOpen(false)} className="flex-1" disabled={saving}>
               Cancel
             </Button>
-            <Button onClick={handleSave} className="flex-1 bg-violet-600 hover:bg-violet-700" disabled={saving}>
+            <Button onClick={handleSave} className="flex-1" disabled={saving}>
               {saving ? "Saving..." : editing ? "Save Changes" : "Create Campaign"}
             </Button>
           </div>

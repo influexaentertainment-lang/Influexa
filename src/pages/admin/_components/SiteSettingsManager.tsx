@@ -50,10 +50,10 @@ export default function SiteSettingsManager() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Website Settings</h2>
-          <p className="text-gray-400 text-sm">Update company info, contact details, SEO settings</p>
+          <h2 className="text-2xl font-bold text-foreground">Website Settings</h2>
+          <p className="text-muted-foreground text-sm">Update company info, contact details, SEO settings</p>
         </div>
-        <Button onClick={handleSave} className="bg-violet-600 hover:bg-violet-700">
+        <Button onClick={handleSave}>
           <Save className="w-4 h-4 mr-2" /> Save All
         </Button>
       </div>
@@ -66,13 +66,13 @@ export default function SiteSettingsManager() {
               value={values[f.key] ?? ""}
               onChange={(e) => setValues({ ...values, [f.key]: e.target.value })}
               placeholder={f.placeholder}
-              className="bg-gray-900 border-gray-700"
+              className="bg-muted border-border"
             />
           </div>
         ))}
       </div>
 
-      <Button onClick={handleSave} className="bg-violet-600 hover:bg-violet-700 w-full">
+      <Button onClick={handleSave} className="w-full">
         <Save className="w-4 h-4 mr-2" /> Save Settings
       </Button>
     </div>

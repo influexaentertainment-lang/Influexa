@@ -62,10 +62,10 @@ export default function LiveActivityToasts() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -60, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="flex items-center gap-3 bg-gray-900/95 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 shadow-2xl max-w-[260px]"
+            className="flex items-center gap-3 bg-card/95 backdrop-blur-md border border-border rounded-xl px-4 py-3 shadow-lg max-w-[260px]"
           >
             <span className="text-lg shrink-0">{toast.icon}</span>
-            <span className="text-xs text-white/90 font-medium leading-tight">{toast.text}</span>
+            <span className="text-xs text-foreground font-medium leading-tight">{toast.text}</span>
           </motion.div>
         ))}
       </AnimatePresence>

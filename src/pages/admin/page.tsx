@@ -63,7 +63,7 @@ function AdminShell() {
 
   if (isAdmin === undefined) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Skeleton className="h-12 w-48" />
       </div>
     );
@@ -72,16 +72,16 @@ function AdminShell() {
   // First-time setup: if no super admin exists, allow claiming it
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 max-w-md w-full text-center space-y-4">
-          <ShieldCheck className="w-12 h-12 text-violet-400 mx-auto" />
-          <h1 className="text-2xl font-bold text-white">Admin Access Required</h1>
-          <p className="text-gray-400 text-sm">
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="bg-card border border-border rounded-2xl p-8 max-w-md w-full text-center space-y-4 shadow-sm">
+          <ShieldCheck className="w-12 h-12 text-primary mx-auto" />
+          <h1 className="text-2xl font-bold text-foreground">Admin Access Required</h1>
+          <p className="text-muted-foreground text-sm">
             You don't have admin access. If you are setting up this platform for the first time,
             click below to claim the Super Admin role.
           </p>
           <Button
-            className="w-full bg-violet-600 hover:bg-violet-700"
+            className="w-full"
             onClick={async () => {
               try { await makeAdmin.mutateAsync(); }
               catch (e) {
@@ -92,7 +92,7 @@ function AdminShell() {
           >
             Claim Super Admin
           </Button>
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted-foreground/70">
             This button only works if no super admin has been assigned yet.
           </p>
         </div>
@@ -103,26 +103,26 @@ function AdminShell() {
   const activeItem = NAV.find((n) => n.id === activeTab);
 
   return (
-    <div className="flex h-screen bg-black text-white overflow-hidden">
+    <div className="flex h-screen bg-background text-foreground overflow-hidden">
       {/* Sidebar overlay on mobile */}
       {sidebarOpen && (
-        <div className="fixed inset-0 bg-black/60 z-20 md:hidden" onClick={() => setSidebarOpen(false)} />
+        <div className="fixed inset-0 bg-foreground/40 z-20 md:hidden" onClick={() => setSidebarOpen(false)} />
       )}
 
       {/* Sidebar */}
       <aside className={`
-        fixed md:static inset-y-0 left-0 z-30 w-64 bg-gray-950 border-r border-gray-800
+        fixed md:static inset-y-0 left-0 z-30 w-64 bg-sidebar border-r border-border
         flex flex-col transition-transform duration-300
         ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
       `}>
-        <div className="p-5 border-b border-gray-800 flex items-center justify-between">
+        <div className="p-5 border-b border-border flex items-center justify-between">
           <div>
-            <div className="text-lg font-bold text-white">Influexa</div>
-            <div className="text-xs text-violet-400 flex items-center gap-1">
+            <div className="text-lg font-bold text-foreground">Influexa</div>
+            <div className="text-xs text-primary flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" /> Super Admin
             </div>
           </div>
-          <button onClick={() => setSidebarOpen(false)} className="md:hidden text-gray-400 hover:text-white">
+          <button onClick={() => setSidebarOpen(false)} className="md:hidden text-muted-foreground hover:text-foreground">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -135,8 +135,8 @@ function AdminShell() {
               className={`
                 w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer
                 ${activeTab === item.id
-                  ? "bg-violet-600 text-white"
-                  : "text-gray-400 hover:text-white hover:bg-gray-800"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }
               `}
             >
@@ -146,11 +146,11 @@ function AdminShell() {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-gray-800">
-          <div className="text-xs text-gray-400 mb-3 truncate">{user?.profile.email ?? user?.profile.name}</div>
+        <div className="p-4 border-t border-border">
+          <div className="text-xs text-muted-foreground mb-3 truncate">{user?.profile.email ?? user?.profile.name}</div>
           <button
             onClick={() => signout()}
-            className="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" /> Sign Out
           </button>
@@ -160,11 +160,11 @@ function AdminShell() {
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Topbar */}
-        <header className="h-14 border-b border-gray-800 flex items-center px-4 gap-4">
-          <button onClick={() => setSidebarOpen(true)} className="md:hidden text-gray-400 hover:text-white cursor-pointer">
+        <header className="h-14 border-b border-border flex items-center px-4 gap-4">
+          <button onClick={() => setSidebarOpen(true)} className="md:hidden text-muted-foreground hover:text-foreground cursor-pointer">
             <Menu className="w-5 h-5" />
           </button>
-          <span className="text-sm text-gray-300 font-medium">{activeItem?.label}</span>
+          <span className="text-sm text-muted-foreground font-medium">{activeItem?.label}</span>
         </header>
 
         {/* Page content */}
@@ -197,7 +197,7 @@ export default function AdminPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="space-y-4 w-64">
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-4 w-3/4 mx-auto" />
@@ -208,11 +208,11 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 max-w-sm w-full text-center space-y-4">
-          <ShieldCheck className="w-12 h-12 text-violet-400 mx-auto" />
-          <h1 className="text-2xl font-bold text-white">Admin Login</h1>
-          <p className="text-gray-400 text-sm">Sign in with your admin account to access the dashboard.</p>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="bg-card border border-border rounded-2xl p-8 max-w-sm w-full text-center space-y-4 shadow-sm">
+          <ShieldCheck className="w-12 h-12 text-primary mx-auto" />
+          <h1 className="text-2xl font-bold text-foreground">Admin Login</h1>
+          <p className="text-muted-foreground text-sm">Sign in with your admin account to access the dashboard.</p>
           <SignInButton className="w-full" />
         </div>
       </div>
