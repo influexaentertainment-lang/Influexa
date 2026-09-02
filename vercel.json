@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/api/webhooks/:path*", "destination": "https://dotgrip-website.vercel.app/api/webhooks/:path*" },
     { "source": "/crm", "destination": "https://dotgrip-website.vercel.app/crm" },
     { "source": "/crm/:path*", "destination": "https://dotgrip-website.vercel.app/crm/:path*" },
     { "source": "/erp", "destination": "https://dotgrip-website.vercel.app/erp" },
