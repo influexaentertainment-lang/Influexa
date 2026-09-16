@@ -19,7 +19,7 @@ const socialLinks = [
   },
   {
     icon: LinkedinIcon,
-    href: "https://www.linkedin.com/in/influexa-entertainment-609034419",
+    href: "https://www.linkedin.com/company/influexa-entertainment/",
     label: "LinkedIn",
   },
   {

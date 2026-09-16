@@ -17,7 +17,7 @@ const navLinks = [
 
 const socialLinks = [
   { icon: InstagramIcon, href: "https://www.instagram.com/influexaa?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==", label: "Instagram" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/influexa-entertainment-609034419", label: "LinkedIn" },
+  { icon: LinkedinIcon, href: "https://www.linkedin.com/company/influexa-entertainment/", label: "LinkedIn" },
 ];
 
 // Admin button shown only when authenticated

@@ -17,7 +17,7 @@ const FIELDS = [
   { key: "youtube", label: "YouTube URL", placeholder: "https://youtube.com/influexa" },
   { key: "facebook", label: "Facebook URL", placeholder: "https://facebook.com/influexa" },
   { key: "twitter", label: "Twitter/X URL", placeholder: "https://twitter.com/influexa" },
-  { key: "linkedin", label: "LinkedIn URL", placeholder: "https://linkedin.com/company/influexa" },
+  { key: "linkedin", label: "LinkedIn URL", placeholder: "https://www.linkedin.com/company/influexa-entertainment/" },
   { key: "seoTitle", label: "SEO Meta Title", placeholder: "Influexa Entertainment | Influencer Marketing Agency India" },
   { key: "seoDescription", label: "SEO Meta Description", placeholder: "North India's leading influencer marketing agency..." },
 ];

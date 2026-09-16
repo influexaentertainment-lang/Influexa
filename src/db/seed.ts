@@ -10,6 +10,7 @@
 //
 // Run with: pnpm db:seed
 
+import { eq } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { PLACEHOLDER_IMAGES } from "../lib/placeholderImages";
 
@@ -42,6 +43,20 @@ async function seedIfEmpty<T extends Record<string, unknown>>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- generic helper, exact insert shape is guaranteed by call sites below
   await db.insert(table).values(rows as any[]);
   console.log(`+ ${label}: inserted ${rows.length} row(s)`);
+}
+
+// siteSettings is a growing key-value store (one row per settings field),
+// not a fixed content table, so it can't use seedIfEmpty's "skip if the
+// table has any rows" check — that would skip seeding "linkedin" just
+// because e.g. "companyName" already has a row. Check per-key instead.
+async function seedSiteSettingIfMissing(key: string, value: string): Promise<void> {
+  const existing = await db.query.siteSettings.findFirst({ where: eq(schema.siteSettings.key, key) });
+  if (existing) {
+    console.log(`- siteSettings.${key}: already set, skipping`);
+    return;
+  }
+  await db.insert(schema.siteSettings).values({ key, value });
+  console.log(`+ siteSettings.${key}: set`);
 }
 
 async function main() {
@@ -138,6 +153,8 @@ async function main() {
     { name: "Vivaan Malhotra", category: "Comedy & Entertainment", language: "Hindi", state: "Uttar Pradesh", city: "Lucknow", followers: "2.1M", followersCount: 2100000, engagementRate: "9.2%", profileImage: PLACEHOLDER_IMAGES.people[5], bio: "Sketch comedy and viral entertainment content.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Mega" },
     { name: "Diya Patel", category: "Fashion & Lifestyle", language: "Gujarati", state: "Gujarat", city: "Ahmedabad", followers: "195K", followersCount: 195000, engagementRate: "8.6%", profileImage: PLACEHOLDER_IMAGES.people[10], bio: "Emerging fashion creator with strong regional resonance.", status: "active", showInMarketplace: true, showInCreatorCorner: true, platform: "Instagram", creatorType: "Micro" },
   ]);
+
+  await seedSiteSettingIfMissing("linkedin", "https://www.linkedin.com/company/influexa-entertainment/");
 
   console.log("\nDone.");
   process.exit(0);
