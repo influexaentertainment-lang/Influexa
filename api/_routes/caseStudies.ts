@@ -1,10 +1,10 @@
 import { Hono } from "hono";
 import { asc, desc, eq } from "drizzle-orm";
-import { db, schema } from "../_lib/db";
-import { requireIdentity } from "../_lib/auth";
-import { badRequest, notFound, queryBoolean } from "../_lib/http";
-import { readPaginationParams, toPageResult } from "../_lib/pagination";
-import { toDoc } from "../_lib/serialize";
+import { db, schema } from "../_lib/db.js";
+import { requireIdentity } from "../_lib/auth.js";
+import { badRequest, notFound, queryBoolean } from "../_lib/http.js";
+import { readPaginationParams, toPageResult } from "../_lib/pagination.js";
+import { toDoc } from "../_lib/serialize.js";
 
 const app = new Hono();
 

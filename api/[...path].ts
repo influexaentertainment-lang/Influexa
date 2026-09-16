@@ -1,19 +1,19 @@
 import { Hono } from "hono";
 import { handle } from "hono/vercel";
-import { ApiError } from "./_lib/http";
-import campaigns from "./_routes/campaigns";
-import caseStudies from "./_routes/caseStudies";
-import clientLogos from "./_routes/clientLogos";
-import contacts from "./_routes/contacts";
-import influencers from "./_routes/influencers";
-import leads from "./_routes/leads";
-import mediaGallery from "./_routes/mediaGallery";
-import popups from "./_routes/popups";
-import siteSettings from "./_routes/siteSettings";
-import team from "./_routes/team";
-import teamMembers from "./_routes/teamMembers";
-import testimonials from "./_routes/testimonials";
-import users from "./_routes/users";
+import { ApiError } from "./_lib/http.js";
+import campaigns from "./_routes/campaigns.js";
+import caseStudies from "./_routes/caseStudies.js";
+import clientLogos from "./_routes/clientLogos.js";
+import contacts from "./_routes/contacts.js";
+import influencers from "./_routes/influencers.js";
+import leads from "./_routes/leads.js";
+import mediaGallery from "./_routes/mediaGallery.js";
+import popups from "./_routes/popups.js";
+import siteSettings from "./_routes/siteSettings.js";
+import team from "./_routes/team.js";
+import teamMembers from "./_routes/teamMembers.js";
+import testimonials from "./_routes/testimonials.js";
+import users from "./_routes/users.js";
 
 // Single serverless function fronting the whole REST API (Vercel's Hobby
 // plan caps a deployment at 12 functions — one function routing everything

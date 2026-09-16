@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { eq } from "drizzle-orm";
-import { db, schema } from "../_lib/db";
-import { requireIdentity } from "../_lib/auth";
-import { badRequest } from "../_lib/http";
+import { db, schema } from "../_lib/db.js";
+import { requireIdentity } from "../_lib/auth.js";
+import { badRequest } from "../_lib/http.js";
 
 const DEFAULT_SETTINGS = {
   enabled: true,

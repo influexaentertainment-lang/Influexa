@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import { db, schema } from "../_lib/db";
-import { badRequest } from "../_lib/http";
-import { notifyInfluencerApplication } from "../_lib/notify";
+import { db, schema } from "../_lib/db.js";
+import { badRequest } from "../_lib/http.js";
+import { notifyInfluencerApplication } from "../_lib/notify.js";
 
 const app = new Hono();
 

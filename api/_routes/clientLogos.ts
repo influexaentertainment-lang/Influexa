@@ -1,9 +1,9 @@
 import { Hono } from "hono";
 import { asc, eq } from "drizzle-orm";
-import { db, schema } from "../_lib/db";
-import { requireIdentity } from "../_lib/auth";
-import { badRequest, notFound } from "../_lib/http";
-import { toDoc } from "../_lib/serialize";
+import { db, schema } from "../_lib/db.js";
+import { requireIdentity } from "../_lib/auth.js";
+import { badRequest, notFound } from "../_lib/http.js";
+import { toDoc } from "../_lib/serialize.js";
 
 const app = new Hono();
 

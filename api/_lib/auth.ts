@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import { unauthenticated } from "./http";
+import { unauthenticated } from "./http.js";
 
 export interface Identity {
   tokenIdentifier: string;

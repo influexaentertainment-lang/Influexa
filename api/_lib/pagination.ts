@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import { queryNumber } from "./http";
+import { queryNumber } from "./http.js";
 
 export interface PageResult<T> {
   page: T[];

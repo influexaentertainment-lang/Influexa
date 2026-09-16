@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { asc } from "drizzle-orm";
-import { db, schema } from "../_lib/db";
-import { toDoc } from "../_lib/serialize";
+import { db, schema } from "../_lib/db.js";
+import { toDoc } from "../_lib/serialize.js";
 
 const app = new Hono();
 
