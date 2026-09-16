@@ -43,4 +43,18 @@ app.onError((err, c) => {
   return c.json({ error: { code: "INTERNAL_ERROR", message: "Internal server error" } }, 500);
 });
 
-export default handle(app);
+// Vercel's Node.js runtime only auto-detects the Web Fetch-style handler
+// (request: Request) => Response via named per-method exports (the same
+// convention Next.js route handlers use) — a bare `export default` that
+// returns a Response is silently treated as the legacy (req, res) => void
+// signature instead, so the real Response gets dropped and every request
+// hangs until it times out. Exporting each method Hono actually serves
+// fixes that; can't use the Edge runtime instead since the `postgres`
+// driver needs real Node TCP sockets.
+const fetchHandler = handle(app);
+export const fetch = fetchHandler;
+export const GET = fetchHandler;
+export const POST = fetchHandler;
+export const PUT = fetchHandler;
+export const PATCH = fetchHandler;
+export const DELETE = fetchHandler;
