@@ -6,6 +6,7 @@
     { "source": "/crm/:path*", "destination": "https://dotgrip-website.vercel.app/crm/:path*" },
     { "source": "/erp", "destination": "https://dotgrip-website.vercel.app/erp" },
     { "source": "/erp/:path*", "destination": "https://dotgrip-website.vercel.app/erp/:path*" },
+    { "source": "/api/:path*", "destination": "/api/[...path]" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
