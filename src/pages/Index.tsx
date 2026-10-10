@@ -19,7 +19,6 @@ import Pricing from "./home/_components/Pricing.tsx";
 import Contact from "./home/_components/Contact.tsx";
 import Footer from "./home/_components/Footer.tsx";
 import PopupSystem from "./home/_components/PopupSystem.tsx";
-import WhatsAppButton from "./home/_components/WhatsAppButton.tsx";
 import LiveActivityToasts from "./home/_components/LiveActivityToasts.tsx";
 
 export default function Index() {
@@ -52,7 +51,6 @@ export default function Index() {
       <Footer />
       {/* Engagement system */}
       <PopupSystem />
-      <WhatsAppButton />
       <LiveActivityToasts />
     </div>
   );
