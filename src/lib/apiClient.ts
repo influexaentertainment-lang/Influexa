@@ -1,5 +1,3 @@
-import { getMockUser } from "./authMock";
-
 export class ApiRequestError extends Error {
   status: number;
   code: string;
@@ -11,20 +9,15 @@ export class ApiRequestError extends Error {
   }
 }
 
-// Placeholder auth: attaches the mock signed-in user as a header on every
-// request (see api/_lib/auth.ts on the server side for the matching read).
-// Swap both sides for real session/JWT auth before this is used by real users.
-function authHeaders(): HeadersInit {
-  const email = getMockUser().profile.email;
-  return email ? { "x-mock-user-email": email } : {};
-}
+export const UNAUTHORIZED_EVENT = "influexa:unauthorized";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
+    // Sends the HttpOnly admin session cookie (same-origin only).
+    credentials: "same-origin",
     headers: {
       "Content-Type": "application/json",
-      ...authHeaders(),
       ...init?.headers,
     },
   });
@@ -34,6 +27,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body = await res.json().catch(() => null);
 
   if (!res.ok) {
+    // Session missing/expired: let the auth hook re-check and show the login screen.
+    if (res.status === 401 && !path.startsWith("/auth/")) {
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+    }
     const message = body?.error?.message ?? res.statusText;
     const code = body?.error?.code ?? "UNKNOWN_ERROR";
     throw new ApiRequestError(res.status, code, message);

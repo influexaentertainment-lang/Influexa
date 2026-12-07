@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { handle } from "hono/vercel";
 import { ApiError } from "./_lib/http.js";
+import auth from "./_routes/auth.js";
 import campaigns from "./_routes/campaigns.js";
 import caseStudies from "./_routes/caseStudies.js";
 import clientLogos from "./_routes/clientLogos.js";
@@ -21,6 +22,7 @@ import users from "./_routes/users.js";
 // resource domains this grows to).
 const app = new Hono().basePath("/api");
 
+app.route("/auth", auth);
 app.route("/campaigns", campaigns);
 app.route("/case-studies", caseStudies);
 app.route("/client-logos", clientLogos);

@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { usersApi } from "@/lib/api/users";
-import { SignInButton } from "@/components/ui/signin.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import DashboardOverview from "./_components/DashboardOverview.tsx";
 import CampaignManager from "./_components/CampaignManager.tsx";
@@ -16,6 +14,7 @@ import TeamManager from "./_components/TeamManager.tsx";
 import SiteSettingsManager from "./_components/SiteSettingsManager.tsx";
 import MediaGalleryManager from "./_components/MediaGalleryManager.tsx";
 import PopupManager from "./_components/PopupManager.tsx";
+import AdminLogin from "./_components/AdminLogin.tsx";
 import {
   LayoutDashboard, Megaphone, BookOpen, Users, Inbox,
   Star, Building2, UserCircle, Settings, LogOut, Menu, X,
@@ -54,12 +53,7 @@ function AdminShell() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { signout, user } = useAuth();
-  const queryClient = useQueryClient();
   const { data: isAdmin } = useQuery({ queryKey: ["users", "isSuperAdmin"], queryFn: usersApi.isSuperAdmin });
-  const makeAdmin = useMutation({
-    mutationFn: usersApi.makeCurrentUserSuperAdmin,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["users"] }),
-  });
 
   if (isAdmin === undefined) {
     return (
@@ -69,32 +63,20 @@ function AdminShell() {
     );
   }
 
-  // First-time setup: if no super admin exists, allow claiming it
+  // Session is valid but the account no longer has admin rights.
   if (!isAdmin) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="bg-card border border-border rounded-2xl p-8 max-w-md w-full text-center space-y-4 shadow-sm">
           <ShieldCheck className="w-12 h-12 text-primary mx-auto" />
           <h1 className="text-2xl font-bold text-foreground">Admin Access Required</h1>
-          <p className="text-muted-foreground text-sm">
-            You don't have admin access. If you are setting up this platform for the first time,
-            click below to claim the Super Admin role.
-          </p>
-          <Button
-            className="w-full"
-            onClick={async () => {
-              try { await makeAdmin.mutateAsync(); }
-              catch (e) {
-                const err = e as Error;
-                alert(err.message ?? "Failed. A super admin may already exist.");
-              }
-            }}
+          <p className="text-muted-foreground text-sm">This account doesn't have admin access.</p>
+          <button
+            onClick={() => signout()}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
-            Claim Super Admin
-          </Button>
-          <p className="text-xs text-muted-foreground/70">
-            This button only works if no super admin has been assigned yet.
-          </p>
+            Sign out
+          </button>
         </div>
       </div>
     );
@@ -206,18 +188,7 @@ export default function AdminPage() {
     );
   }
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="bg-card border border-border rounded-2xl p-8 max-w-sm w-full text-center space-y-4 shadow-sm">
-          <ShieldCheck className="w-12 h-12 text-primary mx-auto" />
-          <h1 className="text-2xl font-bold text-foreground">Admin Login</h1>
-          <p className="text-muted-foreground text-sm">Sign in with your admin account to access the dashboard.</p>
-          <SignInButton className="w-full" />
-        </div>
-      </div>
-    );
-  }
+  if (!isAuthenticated) return <AdminLogin />;
 
   return <AdminShell />;
 }

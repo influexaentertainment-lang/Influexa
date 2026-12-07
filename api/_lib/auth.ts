@@ -1,30 +1,27 @@
 import type { Context } from "hono";
+import { getCookie } from "hono/cookie";
 import { unauthenticated } from "./http.js";
+import { SESSION_COOKIE, verifySessionToken } from "./session.js";
 
 export interface Identity {
+  userId: string;
   tokenIdentifier: string;
   name?: string;
   email?: string;
 }
 
-// Placeholder auth. There's no real login system in this app yet — the
-// frontend's mock auth (src/lib/authMock.ts) always reports a signed-in
-// user and attaches this header on every request so the API has *something*
-// to identify "the current user" by. Swap this for real session/JWT
-// verification before this API is reachable by real users; every route that
-// calls requireIdentity()/getIdentity() will keep working the same way once
-// getIdentity() is backed by a real verified identity instead of a header.
-const MOCK_USER_HEADER = "x-mock-user-email";
-
+// The only source of identity is the HMAC-signed, HttpOnly admin session
+// cookie issued by POST /api/auth/login. Sessions are only ever issued to
+// users with an admin role, so a valid session == an authenticated admin.
 export function getIdentity(c: Context): Identity | null {
-  const email = c.req.header(MOCK_USER_HEADER);
-  if (email) {
-    return { tokenIdentifier: `mock|${email}`, email, name: "Local Dev Admin" };
-  }
-  if (process.env.LOCAL_DEV === "true") {
-    return { tokenIdentifier: "mock|dev@localhost", email: "dev@localhost", name: "Local Dev Admin" };
-  }
-  return null;
+  const session = verifySessionToken(getCookie(c, SESSION_COOKIE));
+  if (!session) return null;
+  return {
+    userId: session.sub,
+    tokenIdentifier: session.tid,
+    email: session.email,
+    name: session.name ?? undefined,
+  };
 }
 
 export function requireIdentity(c: Context): Identity {

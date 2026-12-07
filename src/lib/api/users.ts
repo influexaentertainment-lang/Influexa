@@ -14,6 +14,4 @@ export const usersApi = {
   getCurrentUser: () => api.get<CurrentUser | null>("/users/me"),
 
   isSuperAdmin: () => api.get<boolean>("/users/is-super-admin"),
-
-  makeCurrentUserSuperAdmin: () => api.post<{ id: string }>("/users/claim-super-admin"),
 };

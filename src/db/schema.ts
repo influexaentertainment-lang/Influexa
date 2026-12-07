@@ -24,6 +24,7 @@ export const users = pgTable(
     email: text("email"),
     role: text("role"), // "super_admin" | "user"
     isAdmin: boolean("is_admin"), // legacy field, kept for backward compat
+    passwordHash: text("password_hash"), // scrypt hash, see api/_lib/session.ts
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [uniqueIndex("users_by_token").on(t.tokenIdentifier)],

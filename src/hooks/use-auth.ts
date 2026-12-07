@@ -1,1 +1,1 @@
-export { useUser, useAuth } from "@/lib/authMock";
+export { useUser, useAuth, useLogin } from "@/lib/auth";

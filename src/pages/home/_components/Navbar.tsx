@@ -27,7 +27,7 @@ function AdminNavButton() {
 
   return (
     <div className="flex items-center gap-2">
-      {currentUser?.isAdmin && (
+      {(currentUser?.isAdmin || currentUser?.role === "super_admin") && (
         <a
           href="/admin"
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors cursor-pointer"
@@ -54,7 +54,7 @@ function MobileAdminSection({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="flex flex-col gap-2 pt-1 border-t border-border/40 mt-1">
-      {currentUser?.isAdmin && (
+      {(currentUser?.isAdmin || currentUser?.role === "super_admin") && (
         <a
           href="/admin"
           onClick={onClose}

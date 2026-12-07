@@ -10,6 +10,7 @@ import { notifyNewLead } from "../_lib/notify.js";
 const app = new Hono();
 
 app.get("/stats", async (c) => {
+  requireIdentity(c);
   const all = await db.select().from(schema.leads);
   const byStatus: Record<string, number> = {};
   for (const lead of all) byStatus[lead.status] = (byStatus[lead.status] ?? 0) + 1;
